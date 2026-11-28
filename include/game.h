@@ -4,6 +4,7 @@
 #include <curses.h>
 #include <stdlib.h>
 #include "creature.h"
+#include "dungeon.h"
 
 typedef struct Game Game;
 struct Game {

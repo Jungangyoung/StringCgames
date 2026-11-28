@@ -1,5 +1,8 @@
+#ifndef DUNGEON_H
+#define DUNGEON_H
 
-#define 
+#define DN_HEIGHT 21
+#define DN_WIDTH 80
 
 typedef struct Tile Tile;
 struct Tile {
@@ -16,3 +19,5 @@ struct level {
 
 Level* level_init(void);
 void level_destory(Level*);
+
+#endif
