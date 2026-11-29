@@ -5,7 +5,7 @@ Game* game_init(void) {
 	game->player = (Creature){
 		.y = LINES / 2,
 		.x = COLS / 2,
-		.symbol = 'C'
+		.symbol = '%'
 	};
 	// crearing map, etc
 	return game;
