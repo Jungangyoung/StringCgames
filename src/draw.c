@@ -11,7 +11,7 @@ void draw_everything(void) {
 
 	draw_map(map);
 	draw_player(player);
-	mvprintw(0, 0, "Halloechen, Arrow Keys to move the butterfly!");
+	mvprintw(0, 0, "Halloechen, Butterfly!");
 }
 
 void draw_map(Tile** map) {

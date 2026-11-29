@@ -7,7 +7,7 @@ void game_loop(void);
 Game* game;
 
 int main() {
-    
+    srand(time(NULL));
     initscr(); // pdcurses takes over the console
     curs_set(0);//cursor invisible
     noecho();//do not show user input on screen
