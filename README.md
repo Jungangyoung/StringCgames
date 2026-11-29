@@ -1,2 +1,3 @@
 # StringCgames
 just learning c...
+Arrow keys to move the butterfly!
