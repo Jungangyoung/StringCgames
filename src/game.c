@@ -3,8 +3,8 @@
 Game* game_init(void) {
 	Game* game = calloc(1, sizeof(Game));
 	game->player = (Creature){
-		.y = LINES / 2,
-		.x = COLS / 2,
+		.y = DN_HEIGHT / 2,
+		.x = DN_WIDTH / 2,
 		.symbol = '%'
 	};
 	game->level = level_init();
