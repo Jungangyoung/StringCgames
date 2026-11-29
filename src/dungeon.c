@@ -1,6 +1,6 @@
 #include "game.h"
 
-void generate_map(level* lvl);
+void generate_map(Level* lvl);
 
 Level* level_init(void) {
 	Level* level = calloc(1, sizeof(Level));
@@ -12,8 +12,21 @@ Level* level_init(void) {
 	return level;
 }
 
-void generate_map(level* lvl) {
+void generate_map(Level* lvl) {
+	for (int y = 0; y < DN_HEIGHT; ++y) {
+		for (int x = 0; x < DN_WIDTH; ++x) {
+			lvl->map[y][x].symbol = '@';
+			lvl->map[y][x].walkable = false;
+			lvl->map[y][x].transparent = false;
+		}
+	}
 
 }
 
-void level_destory(Level*);
+void level_destory(Level* level) {
+	for (int i = 0; i < DN_HEIGHT; ++i) {
+		free(level->map[i]);
+	}
+	free(level->map);
+	free(level);
+}

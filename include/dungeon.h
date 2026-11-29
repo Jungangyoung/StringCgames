@@ -12,7 +12,7 @@ struct Tile {
 };
 
 typedef struct Level Level;
-struct level {
+struct Level {
 	Tile** map;
 	// monsters, items, etc
 };

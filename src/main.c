@@ -1,3 +1,4 @@
+
 #include "game.h"
 
 //Declaration
@@ -6,6 +7,7 @@ void game_loop(void);
 Game* game;
 
 int main() {
+    
     initscr(); // pdcurses takes over the console
     curs_set(0);//cursor invisible
     noecho();//do not show user input on screen
@@ -25,7 +27,7 @@ int main() {
 
 void game_loop(void) {
     Creature* player = &game->player;
-    mvaddch(player->y, player->x, player->symbol);
+    draw_everything();
 
     int ch;
     while (ch = getch()) {
@@ -48,7 +50,7 @@ void game_loop(void) {
             ++player->x;
             break;
         }
-        mvaddch(player->y, player->x, player->symbol);
+        draw_everything();
         refresh();
         if (game_over)
             break;

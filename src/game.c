@@ -7,10 +7,11 @@ Game* game_init(void) {
 		.x = COLS / 2,
 		.symbol = '%'
 	};
-	// crearing map, etc
+	game->level = level_init();
 	return game;
 }
 
 void game_destory(Game* game) {
+	level_destory(game->level);
 	free(game);
 }
