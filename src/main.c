@@ -32,23 +32,27 @@ void game_loop(void) {
     int ch;
     while (ch = getch()) {
         bool game_over = false;
+        bool turn_taken = false;
         clear();
         switch (ch) {
-        case 'q':
+        case 'p':
             game_over = true;
             break;
-        case KEY_UP:
-            --player->y;
+        case KEY_UP: case 'w':
+            turn_taken = attempt_move(player, -1, 0);
             break;
-        case KEY_DOWN:
-            ++player->y;
+        case KEY_DOWN: case 's':
+            turn_taken = attempt_move(player, 1, 0);
             break;
-        case KEY_LEFT:
-            --player->x;
+        case KEY_LEFT: case 'a':
+            turn_taken = attempt_move(player, 0, -1);
             break;
-        case KEY_RIGHT:
-            ++player->x;
+        case KEY_RIGHT: case 'd':
+            turn_taken = attempt_move(player, 0, 1);
             break;
+        }
+        if (turn_taken) {
+            ++game->turn;
         }
         draw_everything();
         refresh();

@@ -83,10 +83,22 @@ void mine_corridor(Level* lvl, Room a, Room b) {
 	int by = rand_between(b.y, b.y + b.height - 1);
 	int bx = rand_between(b.x, b.x + b.width - 1);
 	
-	Tile prototype = ()
+	Tile prototype = (Tile){
+		.symbol = '.',
+		.transparent = true,
+		.walkable = true
+	};
 	while (x != bx) {
 		// make tile to floor
+		lvl->map[y][x] = prototype;
 		// update x closer to bx
+		x = (x < bx) ? x + 1 : x - 1;
+	}
+	while (y != by) {
+		// make tile to floor
+		lvl->map[y][x] = prototype;
+		// update x closer to bx
+		y = (y < by) ? y + 1 : y - 1;
 	}
 }
 

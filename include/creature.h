@@ -8,4 +8,6 @@ struct Creature {
     char symbol;
 };
 
+bool attempt_move(Creature*, int dy, int dx);
+
 #endif
