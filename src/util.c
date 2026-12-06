@@ -67,9 +67,10 @@ void do_fov(void) {
 	// make tiles visible if player can see them
 	for (int y = p->y - PLAYER_VIS_RANGE; y <= p->y + PLAYER_VIS_RANGE; ++y) {
 		for (int x = p->x - PLAYER_VIS_RANGE; x <= p->x + PLAYER_VIS_RANGE; ++x) {
-			if ( y > 0 && x > 0 && y < DN_HEIGHT && x < DN_WIDTH
+			if ( y >= 0 && x >= 0 && y < DN_HEIGHT && x < DN_WIDTH
 				&& can_see(p->y, p->x, y, x, PLAYER_VIS_RANGE)) {
 				map[y][x].visible = true;
+				map[y][x].remembered = true;
 			}
 		}
 	}

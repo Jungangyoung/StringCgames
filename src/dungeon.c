@@ -25,6 +25,7 @@ void generate_map(Level* lvl) {
 			lvl->map[y][x].symbol = '@';
 			lvl->map[y][x].walkable = false;
 			lvl->map[y][x].transparent = false;
+			lvl->map[y][x].remembered = false;
 		}
 	}
 	// make random rooms.
@@ -46,6 +47,7 @@ void mine_rectangle(Level* lvl, int starty, int startx, int endy, int endx) {
 			lvl->map[y][x].symbol = '.';
 			lvl->map[y][x].walkable = true;
 			lvl->map[y][x].transparent = true;
+			lvl->map[y][x].remembered = false;
 		}
 	}
 }
@@ -86,7 +88,8 @@ void mine_corridor(Level* lvl, Room a, Room b) {
 	Tile prototype = (Tile){
 		.symbol = '.',
 		.transparent = true,
-		.walkable = true
+		.walkable = true,
+		.remembered = false
 	};
 	while (x != bx) {
 		// make tile to floor

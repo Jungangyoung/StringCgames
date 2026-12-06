@@ -13,6 +13,13 @@ int main() {
     noecho();//do not show user input on screen
     keypad(stdscr, TRUE);// allow special keys
 
+    if (!has_colors() && can_change_color()) {
+        printf("Oops no colors! Exiting.");
+        return 1;
+    }
+    start_color();
+    setup_colors();
+
     //HelloWorld
     //mvprintw(LINES/2, COLS/2 - 8, "Hello Adventurer");
     //getch();
