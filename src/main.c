@@ -27,6 +27,7 @@ int main() {
 
 void game_loop(void) {
     Creature* player = &game->player;
+    do_fov();
     draw_everything();
 
     int ch;
@@ -54,6 +55,7 @@ void game_loop(void) {
         if (turn_taken) {
             ++game->turn;
         }
+        do_fov();
         draw_everything();
         refresh();
         if (game_over)

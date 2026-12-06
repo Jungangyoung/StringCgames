@@ -7,8 +7,16 @@ struct Pos {
 	int x;
 };
 
-int rand_between(int low, int high);
+typedef struct PosArray PosArray;
+struct PosArray {
+	Pos* positions;
+	int count;
+};
 
+int rand_between(int low, int high);
 Pos random_position_in_room(Room*);
+PosArray line(int ay, int ax, int by, int bx);
+bool can_see(int ay, int ax, int by, int bx, double range);
+void do_fov(void);
 
 #endif
