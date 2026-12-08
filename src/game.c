@@ -42,5 +42,21 @@ void show_message_log(void) {
 }
 
 void advanced_message_log(void) {
+	int num_messages = ((game->last_status_index + 24) - game->previous_last_status) % 24;
+	if (num_messages > 2) {
+		game->previous_last_status = (game->previous_last_status + 2) % 24;
+	}
+}
 
+void flush_message_log(void) {
+	game->previous_last_status = game->last_status_index;
+}
+
+void add_message(char* message) {
+	int i = (game->last_status_index + 1) % 24;
+	if (game->status_log[i]) {
+		free(game->status_log[i]);
+	}
+	game->status_log[i] = _strdup(message);
+	game->last_status_index = i;
 }

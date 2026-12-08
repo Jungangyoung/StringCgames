@@ -29,7 +29,8 @@ void game_destory(Game*);
 // functions
 void show_message_log(void);
 void advanced_message_log(void);
-
+void flush_message_log(void);
+void add_message(char* message);
 
 // globals
 extern Game* game;
