@@ -43,8 +43,16 @@ void game_loop(void) {
         bool turn_taken = false;
         clear();
         switch (ch) {
-        case 'p':
+        case KEY_ENTER:
             game_over = true;
+            break;
+        case 'P': 
+            show_message_log();
+            getch();
+            clear();
+            break;
+        case 'm':
+            advanced_message_log();
             break;
         case KEY_UP: case 'w':
             turn_taken = attempt_move(player, -1, 0);

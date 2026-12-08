@@ -10,10 +10,37 @@ Game* game_init(void) {
 		.symbol = '%'
 	};
 	game->turn = 0;
+	game->status_log = calloc(24, sizeof(char*));
+	game->status_log[0] = _strdup("Welcome");
+	game->status_log[1] = _strdup("Hi");
+	game->status_log[2] = _strdup("Game");
+	game->last_status_index = 2;
+	game->previous_last_status = 23;
 	return game;
 }
 
 void game_destory(Game* game) {
 	level_destory(game->level);
+	for (int i = 0; i < 24; ++i) {
+		if (game->status_log[i]) {
+			free(game->status_log[i]);
+		}
+	}
+	free(game->status_log);
 	free(game);
+}
+
+void show_message_log(void) {
+	clear();
+	for (int i = 0; i < 24; ++i) {
+		int j = game->last_status_index + 1 + i;
+		if (game->status_log[j % 24]) {
+			mvprintw(i, 0, game->status_log[j % 24]);
+		}
+	}
+	refresh();
+}
+
+void advanced_message_log(void) {
+
 }
