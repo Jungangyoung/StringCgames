@@ -8,6 +8,7 @@ struct Creature {
     int y;
     int x;
     char symbol;
+    ItemVector* inventory;
 };
 
 bool attempt_move(Creature*, int dy, int dx);

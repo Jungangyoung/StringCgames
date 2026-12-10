@@ -32,6 +32,10 @@ void draw_map(Tile** map) {
 		for(int x = 0; x < DN_WIDTH; ++x) {
 			if (map[y][x].visible) {
 				mvaddch(y + DRAW_MAP_Y, x, map[y][x].symbol | COLOR_PAIR(VISIBLE_TILE));
+				if (map[y][x].items && map[y][x].items->count>0) {
+					Item i = map[y][x].items->items[map[y][x].items->count - 1];
+					mvaddch(y + DRAW_MAP_Y, x, i.symbol | COLOR_PAIR(i.color));
+				}
 			}
 			else if (map[y][x].remembered) {
 				mvaddch(y + DRAW_MAP_Y, x, map[y][x].symbol | COLOR_PAIR(REMEMBERED_TILE));
@@ -46,7 +50,12 @@ void draw_player(Creature* player) {
 
 void setup_colors(void) {
 	init_color(BULU, 500, 620, 1000);
+	init_color(REDU, 750, 0, 0);
+	init_color(WHITO, 1000, 1000, 1000);
+	init_color(GRAYO, 600, 600, 600);
+
 	init_pair(VISIBLE_TILE, COLOR_WHITE, COLOR_BLACK);
 	init_pair(REMEMBERED_TILE, BULU, COLOR_BLACK);// 9: soft_blue
 	init_pair(PLAYER_TILE, 14, COLOR_BLACK);//14: real yellow
+	init_pair(CP_GRAY, GRAYO, COLOR_BLACK);
 }
