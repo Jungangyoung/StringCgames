@@ -55,15 +55,29 @@ bool pick_up_item(Creature* c) {
 void open_inventory(Creature* c) {
 	// open a window
 	WINDOW* inv_win = newwin(23,80,1,0);
+	keypad(inv_win, true);
 	box(inv_win, 0, 0);
 	mvwprintw(inv_win, 0, 5, "INVENTORY");
 	mvwprintw(inv_win, 22, 50, "(i) to close the inventory");
-	int ch;
+	int ch = -1;
 	int selection = 0;
 	do {
+		switch (ch) {
+			case 'w': case KEY_UP: if (selection > 0) --selection; break;
+			case 's': case KEY_DOWN: if (c->inventory && selection < c->inventory->count-1) ++selection; break;
+			//case 'r': drop_item(c,selection); break;
+		}
 		if (c->inventory && c->inventory->count>0) {
 			for (int i = 0; i < c->inventory->count; ++i) {
-				mvwprintw(inv_win, i + 1, 1, "%s", c->inventory->items[i].name);
+				if (i == selection) {
+					wattron(inv_win, A_REVERSE);
+					mvwprintw(inv_win, i + 1, 1, "%s", c->inventory->items[i].name);
+					wattroff(inv_win, A_REVERSE);
+				}
+				else {
+					mvwprintw(inv_win, i + 1, 1, "%s", c->inventory->items[i].name);
+				}
+				
 			}
 		}
 		else {
@@ -73,3 +87,9 @@ void open_inventory(Creature* c) {
 	} while ((ch = wgetch(inv_win)) != 'i');
 	delwin(inv_win);
 }
+
+/*drop_item(Creature* c, int selection) {
+	Tile** map = game->level->map;
+	Tile* t = &map[c->y][c->x];
+}
+*/
