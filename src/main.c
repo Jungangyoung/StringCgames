@@ -46,13 +46,19 @@ void game_loop(void) {
         case KEY_ENTER:
             game_over = true;
             break;
-        case 'P': 
+        case 'p': 
             show_message_log();
             getch();
             clear();
             break;
         case 'm':
             advanced_message_log();
+            break;
+        case 'g':
+            pick_up_item(player);
+            break;
+        case 'i':
+            open_inventory(player);
             break;
         case KEY_UP: case 'w':
             turn_taken = attempt_move(player, -1, 0);

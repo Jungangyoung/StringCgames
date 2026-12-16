@@ -8,13 +8,12 @@ Game* game_init(void) {
 		.y = starting_pos.y,
 		.x = starting_pos.x,
 		.symbol = '%',
-		.inventory = item_vector_create
+		.inventory = item_vector_create()
 	};
 	game->turn = 0;
 	game->status_log = calloc(24, sizeof(char*));
 	game->status_log[0] = _strdup("Welcome");
 	game->status_log[1] = _strdup("Hi");
-	game->status_log[2] = _strdup("Game");
 	game->last_status_index = 2;
 	game->previous_last_status = 23;
 	return game;

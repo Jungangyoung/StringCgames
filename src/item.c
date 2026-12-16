@@ -19,10 +19,16 @@ bool item_add(ItemVector* vec, Item item) {
 		return true;
 	}
 }
-void item_remove(ItemVector vec, int index) {
-	for (int i = index; i < vec.count - 1; ++i) {
-		// move all items left
-		vec.items[i] = vec.items[i + 1];
+bool item_remove(ItemVector* vec, int index) {
+	if (vec->count < 0) {
+		return false;
 	}
-	vec.count -= 1;
+	else {
+		for (int i = index; i < vec->count - 1; ++i) {
+			// move all items left
+			vec->items[i] = vec->items[i + 1];
+		}
+		vec->count -= 1;
+		return true;
+	}
 }
