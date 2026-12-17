@@ -350,7 +350,7 @@ int main(void)
                         DrawTextEx(
                             GetFontDefault(),
                             TextFormat("%c", board[y][x]),
-                            (Vector2) { rect.x + 12, rect.y + 8 - fall_offset[y][x]},
+                            (Vector2) { rect.x + 12 - fall_offset[y][x], rect.y + 8 },
                             20, 1, matched[y][x] ? DARKGRAY:LIGHTGRAY                        
                         );
                     }
