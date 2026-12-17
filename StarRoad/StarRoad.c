@@ -257,7 +257,7 @@ void Render2DMap(void)
             Color color = BLACK;
 
             if (map[row][col] == 1) {
-                color = BROWN;
+                color = DARKGRAY;
             }
 
             DrawRectangle(
@@ -273,7 +273,7 @@ void Render2DMap(void)
                 row * TILE_SIZE,
                 TILE_SIZE,
                 TILE_SIZE,
-                DARKGRAY
+                BLACK
             );
         }
     }
