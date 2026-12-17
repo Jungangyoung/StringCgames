@@ -257,7 +257,7 @@ void Render2DMap(void)
             Color color = BLACK;
 
             if (map[row][col] == 1) {
-                color = DARKGRAY;
+                color = DARKBROWN;
             }
 
             DrawRectangle(
@@ -289,7 +289,7 @@ void Render2DPlayer(Vector2 position)
         (int)(position.x * TILE_SIZE + TILE_SIZE / 2),
         (int)(position.y * TILE_SIZE + TILE_SIZE / 2),
         6,
-        ORANGE
+        YELLOW
     );
 }
 
@@ -374,7 +374,7 @@ int main(void)
     InitWindow(
         windowWidth,
         windowHeight,
-        "Textured Raycasting - Raylib"
+        "Star Road"
     );
 
     // Load wall texture
