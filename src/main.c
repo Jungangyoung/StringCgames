@@ -3,7 +3,7 @@
 
 //Declaration
 void game_loop(void);
-
+void splash_screen(char* message);
 Game* game;
 
 int main() {
@@ -24,6 +24,7 @@ int main() {
     //mvprintw(LINES/2, COLS/2 - 8, "Hello Adventurer");
     //getch();
 
+    splash_screen("\n\n\n\n\n\n\n\n                                    String");
     game = game_init();
     game_loop();
     game_destory(game);
@@ -60,6 +61,20 @@ void game_loop(void) {
         case 'i':
             open_inventory(player);
             break;
+        case 'u':
+            splash_screen(
+                "Hey!This is a helper interface.\n\n"
+                //TODO fix the newline error.FIXED with doublebox!.
+                " (u) to open/close the helper window.\n"
+                " (i) to open/close the inventory.\n"
+                " (p) to open/close the messages.\n"
+                " (g) to pick up an item.\n"
+                " (r) to drop an item.\n"
+                " (f) to equip/unequip item.\n"
+                " (m) to see more actual messages."
+                
+            );
+            break;
         case KEY_UP: case 'w':
             turn_taken = attempt_move(player, -1, 0);
             break;
@@ -84,4 +99,16 @@ void game_loop(void) {
 
     }
 
+}
+
+void splash_screen(char* message) {
+    clear();
+    WINDOW* splash = newwin(23, 80, 1, 0);
+    box(splash, 0, 0);
+    mvwprintw(splash, 1, 1, message);
+    box(splash, 0, 0);
+    mvwprintw(splash, 22, 50, "Press any key to continue.");
+    wrefresh(splash);
+    wgetch(splash);
+    delwin(splash);
 }
