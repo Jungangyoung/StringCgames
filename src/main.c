@@ -4,6 +4,7 @@
 //Declaration
 void game_loop(void);
 void splash_screen(char* message);
+bool dialog(char* message);
 Game* game;
 
 int main() {
@@ -44,8 +45,8 @@ void game_loop(void) {
         bool turn_taken = false;
         clear();
         switch (ch) {
-        case KEY_ENTER:
-            game_over = true;
+        case 'q':
+            game_over = dialog("Do you want to have a rest?");
             break;
         case 'p': 
             show_message_log();
@@ -104,11 +105,33 @@ void game_loop(void) {
 void splash_screen(char* message) {
     clear();
     WINDOW* splash = newwin(23, 80, 1, 0);
-    box(splash, 0, 0);
     mvwprintw(splash, 1, 1, message);
     box(splash, 0, 0);
     mvwprintw(splash, 22, 50, "Press any key to continue.");
     wrefresh(splash);
     wgetch(splash);
     delwin(splash);
+}
+
+bool dialog(char* message) {
+    WINDOW* dialog = newwin(7, 60, 8, 10);
+    box(dialog, 0, 0);
+    mvwprintw(dialog, 2, 2, message);
+    mvwprintw(dialog, 4, 30, "[y]es    [n]o");
+    int ch;
+    bool answer = false;
+    while (ch = wgetch(dialog)) {
+        
+            if (ch == 'y' || ch == 'Y') {
+                answer = true;
+                break;
+
+            }
+            else if (ch == 'n' || ch == 'N') {
+                answer = false;
+                break;
+            }
+    }
+    delwin(dialog);
+    return answer;
 }
