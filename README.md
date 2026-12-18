@@ -3,7 +3,8 @@ just learning c...
 
 Arrow keys and WASD to move the butterfly!
 
-KEY_ENTER to exit.
+'u' for game controls helper.
 
-shift + p: all messages.
-m: more messages.
+'q' to the exit game dialogue.
+
+
