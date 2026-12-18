@@ -15,6 +15,7 @@
 #define PLAYER_TILE 3
 
 #define CP_GRAY 4
+#define CP_BULU 5
 
 void draw_everything(void);
 void setup_colors(void);

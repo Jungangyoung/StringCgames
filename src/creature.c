@@ -3,6 +3,7 @@
 Game* game;
 
 void drop_item(Creature* c, int selection);
+void equip_item(Creature* c, int selection);
 
 bool attempt_move(Creature* c, int dy, int dx) {
 	flush_message_log();
@@ -61,7 +62,7 @@ void open_inventory(Creature* c) {
 	keypad(inv_win, true);
 	box(inv_win, 0, 0);
 	mvwprintw(inv_win, 0, 5, "INVENTORY");
-	mvwprintw(inv_win, 22, 32, "(d) to drop item or (i) to close the inventory");
+	mvwprintw(inv_win, 22, 6, "Press (d) to drop item, (f) to wield/wear, or (i) to close the inventory");
 	int ch = -1;
 	int selection = 0;
 	do {
@@ -69,14 +70,24 @@ void open_inventory(Creature* c) {
 			case 'w': case KEY_UP: if (selection > 0) --selection; break;
 			case 's': case KEY_DOWN: if (c->inventory && selection < c->inventory->count-1) ++selection; break;
 			case 'r': 
-				drop_item(c,selection); 
-				mvwprintw(inv_win, c->inventory->count + 1, 1, "%-78s", "");
-				if (selection >= c->inventory->count) --selection;
+				if (c->inventory && c->inventory->count > 0) {
+					drop_item(c, selection);
+					mvwprintw(inv_win, c->inventory->count + 1, 1, "%-78s", "");
+					if (selection >= c->inventory->count) --selection;
+				}
+				break;
+			case 'f':
+				if (c->inventory && c->inventory->count > 0) {
+					equip_item(c, selection);
+				}
 				break;
 		}
 		
 		if (c->inventory && c->inventory->count>0) {
-			for (int i = 0; i < c->inventory->count; ++i) {
+			for (int i = 0; i < c->inventory->count; ++i) {	
+				if (c->inventory->items[i].equipped) {
+					wattron(inv_win, COLOR_PAIR(CP_BULU));
+				}
 				if (i == selection) {
 					wattron(inv_win, A_REVERSE);
 					mvwprintw(inv_win, i + 1, 1, "%s", c->inventory->items[i].name);
@@ -85,7 +96,7 @@ void open_inventory(Creature* c) {
 				else {
 					mvwprintw(inv_win, i + 1, 1, "%s", c->inventory->items[i].name);
 				}
-				
+				wattroff(inv_win, COLOR_PAIR(CP_BULU));		
 			}
 		}
 		else {
@@ -108,5 +119,28 @@ void drop_item(Creature* c, int selection) {
 	item_add(t->items, it);
 	char message[80];//message buffer
 	snprintf(message, 80, "Dropped a %s.", it.name);
+	add_message(message);
+}
+
+void equip_item(Creature* c, int selection) {
+	ItemVector* inv = c->inventory;
+	Item it = inv->items[selection];
+	if (it.type == NON_EQUIPPABLE) {
+		return;
+	}
+	if (it.equipped) {
+		//unequip
+		inv->items[selection].equipped = false;
+	} else {
+		// unequip all others of this type
+		for (int i = 0; i < inv->count; ++i) {
+			if (inv->items[i].type == it.type) {
+				inv->items[i].equipped = false;
+			}
+		}
+		inv->items[selection].equipped = true;
+	}
+	char message[80];//message buffer
+	snprintf(message, 80, "Equipped a %s.", it.name);
 	add_message(message);
 }

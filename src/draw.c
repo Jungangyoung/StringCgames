@@ -58,4 +58,5 @@ void setup_colors(void) {
 	init_pair(REMEMBERED_TILE, BULU, COLOR_BLACK);// 9: soft_blue
 	init_pair(PLAYER_TILE, 14, COLOR_BLACK);//14: real yellow
 	init_pair(CP_GRAY, GRAYO, COLOR_BLACK);
+	init_pair(CP_BULU, BULU, COLOR_BLACK);
 }
