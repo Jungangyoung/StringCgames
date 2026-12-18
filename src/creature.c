@@ -2,6 +2,8 @@
 
 Game* game;
 
+void drop_item(Creature* c, int selection);
+
 bool attempt_move(Creature* c, int dy, int dx) {
 	flush_message_log();
 	int newy = c->y + dy;
@@ -53,20 +55,26 @@ bool pick_up_item(Creature* c) {
 }
 
 void open_inventory(Creature* c) {
+	flush_message_log();
 	// open a window
 	WINDOW* inv_win = newwin(23,80,1,0);
 	keypad(inv_win, true);
 	box(inv_win, 0, 0);
 	mvwprintw(inv_win, 0, 5, "INVENTORY");
-	mvwprintw(inv_win, 22, 50, "(i) to close the inventory");
+	mvwprintw(inv_win, 22, 32, "(d) to drop item or (i) to close the inventory");
 	int ch = -1;
 	int selection = 0;
 	do {
 		switch (ch) {
 			case 'w': case KEY_UP: if (selection > 0) --selection; break;
 			case 's': case KEY_DOWN: if (c->inventory && selection < c->inventory->count-1) ++selection; break;
-			//case 'r': drop_item(c,selection); break;
+			case 'r': 
+				drop_item(c,selection); 
+				mvwprintw(inv_win, c->inventory->count + 1, 1, "%-78s", "");
+				if (selection >= c->inventory->count) --selection;
+				break;
 		}
+		
 		if (c->inventory && c->inventory->count>0) {
 			for (int i = 0; i < c->inventory->count; ++i) {
 				if (i == selection) {
@@ -88,8 +96,17 @@ void open_inventory(Creature* c) {
 	delwin(inv_win);
 }
 
-/*drop_item(Creature* c, int selection) {
+void drop_item(Creature* c, int selection) {
 	Tile** map = game->level->map;
 	Tile* t = &map[c->y][c->x];
+	ItemVector* inv = c->inventory;
+	if (!t->items) {
+		t->items = item_vector_create();
+	}
+	Item it = inv->items[selection];
+	item_remove(inv, selection);
+	item_add(t->items, it);
+	char message[80];//message buffer
+	snprintf(message, 80, "Dropped a %s.", it.name);
+	add_message(message);
 }
-*/
