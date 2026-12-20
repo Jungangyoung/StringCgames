@@ -13,5 +13,7 @@ Added Monster "class"quasi
 
 And found the commons between C and Java: perhaps pointers and references are the same functional objects, but with different features.
 
+Added Monsters easiest pathfinding. distance arithmetic.
+
 
 
