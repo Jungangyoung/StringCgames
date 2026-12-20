@@ -10,15 +10,20 @@ struct Creature {
     char* name;
     short color;
     char* attack_verb;
+    int max_attack;
+    int armorclass;
+    int maxhp;
+    int hp;//full: hitpoints
+    int thac0;
     int y;
     int x;    
     ItemVector* inventory;
 };
 
 //MONSTERS
-#define MONSY (Creature) {'&', "monsy", 14, "bite", 0, 0, 0}
-#define YASHA (Creature) {'y', "yasha", 14, "shout", 0, 0, 0}
-#define TENSHIN (Creature) {'T', "tenshin", 14, "skyray", 0, 0, 0}
+#define MONSY (Creature) {'&', "monsy", 14, "bites", 3, 4, 2, 2, 20, 0, 0, 0}
+#define YASHA (Creature) {'y', "yasha", 14, "shouts to", 6, 10, 5, 5, 20, 0, 0, 0}
+#define TENSHIN (Creature) {'T', "tenshin", 14, "summon a skyray to hit", 4, 6, 4, 4, 20, 0, 0, 0}
 
 #define CREATURE_CATALOG (Creature[]) {MONSY, YASHA, TENSHIN}
 
@@ -37,7 +42,7 @@ void creature_vector_destory(CreatureVector*);
 void creature_add(CreatureVector*, Creature);
 void creature_remove(CreatureVector*, int index);
 
-bool monster_at(int y, int x);
+int monster_at(int y, int x);
 void monsters_move();
 
 #endif

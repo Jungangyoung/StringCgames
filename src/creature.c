@@ -39,8 +39,30 @@ bool attempt_move(Creature* c, int dy, int dx) {
 	int newx = c->x + dx;
 	// check if the tile is walkable
 	Tile** map = game->level->map;
-	if (monster_at(newy, newx)) {
-		//TODO: attack?
+	if (monster_at(newy, newx) >= 0) {
+		Creature* m = &game->level->monsters->creatures[monster_at(newy, newx)];
+		//player do the attack
+		int roll = rand_between(1, m->thac0);
+		int tohit = m->thac0 - m->armorclass;
+		if (roll >= tohit) {
+			// hit!
+			int damage = rand_between(1, c->max_attack);
+			m->hp -= damage;
+			char message[80];//message buffer
+			snprintf(message, 80, "You hit the %s for %d damage", m->name, damage);
+			add_message(message);
+		}else {
+			char message[80];//message buffer
+			snprintf(message, 80, "%s missed your attack", m->name);
+			add_message(message);
+		
+		}
+		if (m->hp <= 0) {
+			char message[80];//message buffer
+			snprintf(message, 80, "You defeat the %s", m->name);
+			add_message(message);
+			creature_remove(game->level->monsters, monster_at(newy, newx));//pointer should be valid.
+		}
 		return true;
 	}
 	if (map[newy][newx].walkable) {
@@ -124,14 +146,12 @@ void open_inventory(Creature* c) {
 					wattron(inv_win, A_REVERSE);
 					mvwprintw(inv_win, i + 1, 1, "%s", c->inventory->items[i].name);
 					wattroff(inv_win, A_REVERSE);
-				}
-				else {
+				}else {
 					mvwprintw(inv_win, i + 1, 1, "%s", c->inventory->items[i].name);
 				}
 				wattroff(inv_win, COLOR_PAIR(CP_BULU));		
 			}
-		}
-		else {
+		}else {
 			mvwprintw(inv_win, 1, 1, "Player inventory is empty.");
 		}
 		wrefresh(inv_win);
@@ -182,14 +202,14 @@ void equip_item(Creature* c, int selection) {
 	
 }
 
-bool monster_at(int y, int x) {
+int monster_at(int y, int x) {
 	CreatureVector* vec = game->level->monsters;
 	for (int i = 0; i < vec->count; ++i) {
 		if (vec->creatures[i].y == y && vec->creatures[i].x == x) {
-			return true;
+			return i;
 		}
 	}
-	return false;
+	return -1;//-1 means outb of monster index, which means in this case no monster there.
 }
 
 void monsters_move() {
@@ -204,12 +224,30 @@ void monsters_move() {
 			PosArray mline = line(m->y, m->x, p->y, p->x);
 			//try to move to the next position in line.
 			Pos point = mline.positions[1];
-			if (monster_at(point.y, point.x)) {
+			if (monster_at(point.y, point.x) >= 0) {
 				//do nothing, another monster occupys the spot.
 				continue;
 			}
 			else if (p->y == point.y && p->x == point.x) {
-				//TODO: monster  do attacking.
+				int roll = rand_between(1, m->thac0);
+				int tohit = m->thac0 - p->armorclass;
+				if (roll >= tohit) {
+					// hit!
+					int damage = rand_between(1, m->max_attack);
+					p->hp -= damage;
+					char message[80];//message buffer
+					snprintf(message, 80, "%s %s the player for %d damage", m->name, m->attack_verb, damage);
+					add_message(message);
+				}else {
+					char message[80];//message buffer
+					snprintf(message, 80, "You dodge the attack from %s", m->name);
+					add_message(message);
+				}
+				if (p->hp <= 0) {
+					char message[80];//message buffer
+					snprintf(message, 80, "You are defeated by %s", m->name);
+					add_message(message);
+				}
 				continue;
 			}
 			//move the monster to the point.
