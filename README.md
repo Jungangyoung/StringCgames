@@ -11,6 +11,7 @@ Arrow keys and WASD to move the butterfly!
 
 Added Monster "class"quasi
 
-And found Connection between C and Java
+And found the commons between C and Java: perhaps pointers and references are the same functional objects, but with different features.
+
 
 
