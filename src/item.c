@@ -10,6 +10,7 @@ void item_vector_destroy(ItemVector* vec) {
 	free(vec->items);
 	free(vec);
 }
+
 bool item_add(ItemVector* vec, Item item) {
 	if (vec->count >= ITEM_MAX_IN_VECTOR) {
 		return false;// could not add another item

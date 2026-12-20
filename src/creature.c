@@ -5,6 +5,34 @@ Game* game;
 void drop_item(Creature* c, int selection);
 void equip_item(Creature* c, int selection);
 
+CreatureVector* creature_vector_create(void) {
+	ItemVector* vec = calloc(1, sizeof(CreatureVector));
+	vec->items = calloc(DN_CREATURES_PER_LEVEL, sizeof(Creature));
+	vec->count = 0;
+	return vec;
+}
+
+void creature_vector_destory(CreatureVector* vec) {
+	free(vec->creatures);
+	free(vec);
+}
+
+void creature_add(CreatureVector* vec, Creature c) {
+	if (vec->count >= DN_CREATURES_PER_LEVEL) {
+		return;
+	}
+	vec->creatures[vec->count] = c;
+	vec->count += 1;
+}
+
+void creature_remove(CreatureVector* vec, int index) {
+	if (index <= vec->count - 1) {
+		//swapback-array
+		vec->creatures[index] = vec->creatures[vec->count - 1];
+	}
+	vec->count -= 1;
+}
+
 bool attempt_move(Creature* c, int dy, int dx) {
 	flush_message_log();
 	int newy = c->y + dy;
@@ -129,18 +157,23 @@ void equip_item(Creature* c, int selection) {
 		return;
 	}
 	if (it.equipped) {
-		//unequip
+		//unequip the item.
 		inv->items[selection].equipped = false;
+		char message[80];//message buffer
+		snprintf(message, 80, "Unequipped the %s.", it.name);
+		add_message(message);
 	} else {
-		// unequip all others of this type
+		// unequip all others of this type.
 		for (int i = 0; i < inv->count; ++i) {
 			if (inv->items[i].type == it.type) {
 				inv->items[i].equipped = false;
 			}
 		}
+		//equip the item.
 		inv->items[selection].equipped = true;
+		char message[80];//message buffer
+		snprintf(message, 80, "Equipped the %s.", it.name);
+		add_message(message);
 	}
-	char message[80];//message buffer
-	snprintf(message, 80, "Equipped a %s.", it.name);
-	add_message(message);
+	
 }
