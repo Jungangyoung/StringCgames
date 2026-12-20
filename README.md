@@ -15,5 +15,7 @@ And found the commons between C and Java: perhaps pointers and references are th
 
 Added Monsters easiest pathfinding. distance arithmetic.
 
+Added Combat System!
+
 
 
