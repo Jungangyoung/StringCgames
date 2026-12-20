@@ -39,6 +39,10 @@ bool attempt_move(Creature* c, int dy, int dx) {
 	int newx = c->x + dx;
 	// check if the tile is walkable
 	Tile** map = game->level->map;
+	if (monster_at(newy, newx)) {
+		//TODO: attack?
+		return true;
+	}
 	if (map[newy][newx].walkable) {
 		c->y = newy;
 		c->x = newx;
@@ -177,3 +181,41 @@ void equip_item(Creature* c, int selection) {
 	}
 	
 }
+
+bool monster_at(int y, int x) {
+	CreatureVector* vec = game->level->monsters;
+	for (int i = 0; i < vec->count; ++i) {
+		if (vec->creatures[i].y == y && vec->creatures[i].x == x) {
+			return true;
+		}
+	}
+	return false;
+}
+
+void monsters_move() {
+	Creature* p = &game->player;
+	//loop over all monsters
+	CreatureVector* vec = game->level->monsters;
+	for (int i = 0; i < vec->count; ++i) {
+		Creature* m = &vec->creatures[i];
+		//cansee player?
+		if (can_see(m->y, m->x, p->y, p->x, MONSTER_VIS_RANGE)) {
+			//if yes, draw a line to player.
+			PosArray mline = line(m->y, m->x, p->y, p->x);
+			//try to move to the next position in line.
+			Pos point = mline.positions[1];
+			if (monster_at(point.y, point.x)) {
+				//do nothing, another monster occupys the spot.
+				continue;
+			}
+			else if (p->y == point.y && p->x == point.x) {
+				//TODO: monster  do attacking.
+				continue;
+			}
+			//move the monster to the point.
+			m->y = point.y;
+			m->x = point.x;
+		}
+	}
+}
+

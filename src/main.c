@@ -94,6 +94,7 @@ void game_loop(void) {
         }
         if (turn_taken) {
             ++game->turn;
+            monsters_move();//turn-based.
         }
         do_fov();
         draw_everything();
