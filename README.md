@@ -7,4 +7,10 @@ Arrow keys and WASD to move the butterfly!
 
 'q' to the exit game dialogue.
 
+20.12.26:
+
+Added Monster "class"quasi
+
+And found Connection between C and Java
+
 
