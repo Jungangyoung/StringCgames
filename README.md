@@ -7,6 +7,10 @@ Arrow keys and WASD to move the butterfly!
 
 'q' to the exit game dialogue.
 
+21.12.26:
+
+Added weapon armor effect, bug fixed statusbar.
+
 20.12.26:
 
 Added Monster "class"quasi
