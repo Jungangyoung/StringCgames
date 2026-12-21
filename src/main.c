@@ -94,6 +94,11 @@ void game_loop(void) {
         }
         if (turn_taken) {
             ++game->turn;
+            if(game->turn % 10 == 0) {
+                //HP regeneration
+                if (player->hp < player->maxhp)
+                    ++player->hp;
+            }
             monsters_move();//turn-based.
         }
         do_fov();

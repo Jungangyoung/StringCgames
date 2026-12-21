@@ -17,6 +17,7 @@
 #define CP_GRAY 4
 #define CP_BULU 5
 
+void draw_status_bar();
 void draw_everything(void);
 void setup_colors(void);
 
