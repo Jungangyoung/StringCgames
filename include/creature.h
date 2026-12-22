@@ -18,6 +18,8 @@ struct Creature {
     int y;
     int x;    
     ItemVector* inventory;
+    magic_type effect;
+    int effect_duration;
 };
 
 //MONSTERS

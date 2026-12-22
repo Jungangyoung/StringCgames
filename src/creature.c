@@ -45,10 +45,16 @@ bool attempt_move(Creature* c, int dy, int dx) {
 		Creature* m = &game->level->monsters->creatures[monster_at(monsters, newy, newx)];
 		//player do the attack
 		int roll = rand_between(1, m->thac0);
+		if (c->effect == STRENGTH) {
+			roll += 2;
+		}
 		int tohit = m->thac0 - m->armorclass;
 		if (roll >= tohit) {
 			// hit!
 			int damage = rand_between(1, c->max_attack);
+			if (c->effect == STRENGTH) {
+				damage += 2;
+			}
 			m->hp -= damage;
 			char message[80];//message buffer
 			snprintf(message, 80, "You hit the %s for %d damage", m->name, damage);
@@ -208,6 +214,14 @@ void use_item(Creature* c, int selection) {
 		c->y = p.y;
 		c->x = p.x;
 		break;
+	case STRENGTH:
+		c->effect = STRENGTH;
+		c->effect_duration = 40;
+		break;
+	case INVISIBILITY:
+		c->effect = INVISIBILITY;
+		c->effect_duration = 40;
+		break;
 	default:
 		break;
 	}
@@ -287,7 +301,7 @@ void monsters_move() {
 	for (int i = 0; i < vec->count; ++i) {
 		Creature* m = &vec->creatures[i];
 		//cansee player?
-		if (can_see(m->y, m->x, p->y, p->x, MONSTER_VIS_RANGE)) {
+		if (p->effect != INVISIBILITY && can_see(m->y, m->x, p->y, p->x, MONSTER_VIS_RANGE)) {
 			//if yes, draw a line to player.
 			PosArray mline = line(m->y, m->x, p->y, p->x);
 			//try to move to the next position in line.

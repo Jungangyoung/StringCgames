@@ -30,7 +30,19 @@ void draw_everything(void) {
 
 void draw_status_bar() {
 	Creature* player = &game->player;
-	mvprintw(0, 0, "HP:%2d/%2d AC:%2d ATK:1-%d   Halloechen, Butterfly!", player->hp, player->maxhp, player->armorclass, player->max_attack);
+	char* fx;
+	switch (player->effect) {
+		case STRENGTH:
+			fx = "STRONG";
+			break;
+		case INVISIBILITY:
+			fx = "INVISIBLE";
+			break;
+		default:
+			fx = "";
+			break;
+	}
+	mvprintw(0, 0, "HP:%2d/%2d AC:%2d ATK:1-%d %s   Halloechen, Butterfly!", player->hp, player->maxhp, player->armorclass, player->max_attack, fx);
 	mvprintw(0, 76, "%4d", game->turn);
 }
 
@@ -63,7 +75,10 @@ void draw_creatures() {
 }
 
 void draw_player(Creature* player) {
-	mvaddch(player->y+DRAW_MAP_Y, player->x, player->symbol | COLOR_PAIR(PLAYER_TILE));
+	short cp = PLAYER_TILE;
+	if (player->effect == INVISIBILITY)
+		cp = CP_GRAY;
+	mvaddch(player->y+DRAW_MAP_Y, player->x, player->symbol | COLOR_PAIR(cp));
 }
 
 void setup_colors(void) {

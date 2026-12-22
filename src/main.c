@@ -100,6 +100,12 @@ void game_loop(void) {
                     ++player->hp;
             }
             monsters_move();//turn-based.
+            if (player->effect_duration > 0) {
+                --player->effect_duration;
+            }
+            if (player->effect_duration == 0) {
+                player->effect = NONE;
+            }
         }
         do_fov();
         draw_everything();

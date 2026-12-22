@@ -4,8 +4,8 @@
 #define DN_HEIGHT 21
 #define DN_WIDTH 80
 #define DN_ROOMS_PER_LEVEL 8
-#define DN_ITEMS_PER_LEVEL 20
-#define DN_CREATURES_PER_LEVEL 20
+#define DN_ITEMS_PER_LEVEL 30
+#define DN_CREATURES_PER_LEVEL 10
 
 typedef struct Tile Tile;
 struct Tile {
