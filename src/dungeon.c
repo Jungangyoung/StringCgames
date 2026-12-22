@@ -144,10 +144,9 @@ void place_monsters(Level* lvl) {
 			Room* rm = random_room_in_level(lvl);
 			// pick a random location
 			loc = random_position_in_room(rm);
-		} while (false
-			/*!monster_at(loc.y, loc.x) > 0
-			|| !player_at(loc.y,loc.x)*/
-			);//TODO NO overlaping monsters and player
+		} while (
+			monster_at(lvl->monsters, loc.y, loc.x) > -1 			
+		);//TODO NO overlaping monsters and player
 		// place the item
 		Creature c = CREATURE_CATALOG[rand_between(0, sizeof(CREATURE_CATALOG) / sizeof(CREATURE_CATALOG[0]) - 1)];
 		c.y = loc.y;

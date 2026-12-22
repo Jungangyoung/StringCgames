@@ -21,9 +21,9 @@ struct Creature {
 };
 
 //MONSTERS
-#define MONSY (Creature) {'&', "monsy", 14, "bites", 3, 4, 2, 2, 20, 0, 0, 0}
-#define YASHA (Creature) {'y', "yasha", 14, "shouts to", 6, 10, 5, 5, 20, 0, 0, 0}
-#define TENSHIN (Creature) {'T', "tenshin", 14, "summon a skyray to hit", 4, 6, 4, 4, 20, 0, 0, 0}
+#define MONSY (Creature) {'&', "monsy", PLAYER_TILE, "bites", 3, 4, 2, 2, 20, 0, 0, 0}
+#define YASHA (Creature) {'y', "yasha", PLAYER_TILE, "shouts to", 6, 10, 5, 5, 20, 0, 0, 0}
+#define TENSHIN (Creature) {'T', "tenshin", PLAYER_TILE, "summon a skyray to hit", 4, 6, 4, 4, 20, 0, 0, 0}
 
 #define CREATURE_CATALOG (Creature[]) {MONSY, YASHA, TENSHIN}
 
@@ -43,7 +43,7 @@ void creature_add(CreatureVector*, Creature);
 void creature_remove(CreatureVector*, int index);
 
 bool player_at(int y, int x);
-int monster_at(int y, int x);
+int monster_at(CreatureVector* vec, int y, int x);
 void monsters_move();
 
 #endif

@@ -3,6 +3,7 @@
 Game* game;
 
 void drop_item(Creature* c, int selection);
+void use_item(Creature* c, int selection);
 void equip_item(Creature* c, int selection);
 
 CreatureVector* creature_vector_create(void) {
@@ -39,8 +40,9 @@ bool attempt_move(Creature* c, int dy, int dx) {
 	int newx = c->x + dx;
 	// check if the tile is walkable
 	Tile** map = game->level->map;
-	if (monster_at(newy, newx) >= 0) {
-		Creature* m = &game->level->monsters->creatures[monster_at(newy, newx)];
+	CreatureVector* monsters = game->level->monsters;
+	if (monster_at(monsters, newy, newx) >= 0) {
+		Creature* m = &game->level->monsters->creatures[monster_at(monsters, newy, newx)];
 		//player do the attack
 		int roll = rand_between(1, m->thac0);
 		int tohit = m->thac0 - m->armorclass;
@@ -61,7 +63,7 @@ bool attempt_move(Creature* c, int dy, int dx) {
 			char message[80];//message buffer
 			snprintf(message, 80, "You defeat the %s", m->name);
 			add_message(message);
-			creature_remove(game->level->monsters, monster_at(newy, newx));//pointer should be valid.
+			creature_remove(game->level->monsters, monster_at(monsters, newy, newx));//pointer should be valid.
 		}
 		return true;
 	}
@@ -116,7 +118,7 @@ void open_inventory(Creature* c) {
 	keypad(inv_win, true);
 	box(inv_win, 0, 0);
 	mvwprintw(inv_win, 0, 5, "INVENTORY");
-	mvwprintw(inv_win, 22, 6, "Press (d) to drop item, (f) to wield/wear, or (i) to close the inventory");
+	mvwprintw(inv_win, 22, 1, "Press (d) to drop, (x) to use, (f) to wield/wear, or (i) to close the inventory");
 	int ch = -1;
 	int selection = 0;
 	do {
@@ -133,6 +135,14 @@ void open_inventory(Creature* c) {
 			case 'f':
 				if (c->inventory && c->inventory->count > 0) {
 					equip_item(c, selection);
+				}
+				break;
+			case 'x':
+				// use magic items
+				if (c->inventory && c->inventory->count > 0) {
+					use_item(c, selection);
+					mvwprintw(inv_win, c->inventory->count + 1, 1, "%-78s", "");
+					if (selection >= c->inventory->count) --selection;
 				}
 				break;
 		}
@@ -177,6 +187,36 @@ void drop_item(Creature* c, int selection) {
 	add_message(message);
 }
 
+void use_item(Creature* c, int selection) {
+	ItemVector* inv = c->inventory;
+	Item it = inv->items[selection];
+	Pos p;
+	switch (it.magic) {
+	case NONE:
+		return;
+		break;
+	case HEAL:
+		c->hp += 10;
+		if (c->hp > c->maxhp)
+			c->hp = c->maxhp;
+		break;
+	case TELEPORT:
+
+		do {
+			p = random_position_in_room(random_room_in_level(game->level));
+		} while ((monster_at(game->level->monsters, p.y, p.x)) > -1);
+		c->y = p.y;
+		c->x = p.x;
+		break;
+	default:
+		break;
+	}
+	item_remove(inv, selection);
+	char message[80];//message buffer
+	snprintf(message, 80, "Used a %s.", it.name);
+	add_message(message);
+}
+
 void equip_item(Creature* c, int selection) {
 	ItemVector* inv = c->inventory;
 	Item it = inv->items[selection];
@@ -199,7 +239,8 @@ void equip_item(Creature* c, int selection) {
 			default:
 				break;
 		}
-	} else {
+	}
+	else {
 		// unequip all others of this type.
 		for (int i = 0; i < inv->count; ++i) {
 			if (inv->items[i].type == it.type) {
@@ -230,8 +271,7 @@ bool player_at(int y, int x) {
 	return (p->y == y && p->x == x);
 }
 
-int monster_at(int y, int x) {
-	CreatureVector* vec = game->level->monsters;
+int monster_at(CreatureVector* vec, int y, int x) {
 	for (int i = 0; i < vec->count; ++i) {
 		if (vec->creatures[i].y == y && vec->creatures[i].x == x) {
 			return i;
@@ -252,7 +292,7 @@ void monsters_move() {
 			PosArray mline = line(m->y, m->x, p->y, p->x);
 			//try to move to the next position in line.
 			Pos point = mline.positions[1];
-			if (monster_at(point.y, point.x) >= 0) {
+			if (monster_at(vec, point.y, point.x) >= 0) {
 				//do nothing, another monster occupys the spot.
 				continue;
 			}

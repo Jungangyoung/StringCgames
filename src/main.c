@@ -75,8 +75,8 @@ void game_loop(void) {
                 "  (g) to pick up an item.\n"
                 "  (r) to drop an item.\n"
                 "  (f) to equip/unequip item.\n"
-                "  (m) to see more actual messages."
-                
+                "  (m) to see more actual messages.\n"
+                "  (x) to use magic items."
             );
             break;
         case KEY_UP: case 'w':
