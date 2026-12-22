@@ -11,6 +11,8 @@ Arrow keys and WASD to move the butterfly!
 
 fixed placing monsters, update item using,  colors
 
+more magic items!
+
 21.12.26:
 
 Added weapon armor effect, bug fixed statusbar.
