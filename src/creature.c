@@ -225,6 +225,11 @@ void equip_item(Creature* c, int selection) {
 	
 }
 
+bool player_at(int y, int x) {
+	Creature* p = &game->player;
+	return (p->y == y && p->x == x);
+}
+
 int monster_at(int y, int x) {
 	CreatureVector* vec = game->level->monsters;
 	for (int i = 0; i < vec->count; ++i) {
