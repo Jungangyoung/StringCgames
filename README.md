@@ -11,6 +11,8 @@ Arrow keys and WASD to move the butterfly!
 
 added monsters variants per level!
 
+added bosses , boss item.
+
 22.12.26
 
 fixed placing monsters, update item using,  colors
