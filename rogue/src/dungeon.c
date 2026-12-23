@@ -5,7 +5,7 @@ void mine_rectangle(Level* level, int starty, int startx, int endy, int endx);
 Room random_room(Level* lvl);
 bool overlaps_existing_room(Level* lvl, Room r);
 void mine_corridor(Level* lvl, Room a, Room b);
-void place_items(Level* lvl);
+void place_items(Level* lvl, int depth);
 void place_monsters(Level* lvl, int depth);
 
 Level* level_init(int depth) {
@@ -17,7 +17,7 @@ Level* level_init(int depth) {
 	level->rooms = calloc(DN_ROOMS_PER_LEVEL, sizeof(Room));
 	level->num_rooms = 0;
 	generate_map(level);
-	place_items(level);
+	place_items(level, depth);
 	level->monsters = creature_vector_create();
 	place_monsters(level, depth);
 	// place the upstairs
@@ -136,14 +136,14 @@ void level_destory(Level* level) {
 	free(level);
 }
 
-void place_items(Level* lvl) {
+void place_items(Level* lvl, int depth) {
 	for (int i = 0; i < DN_ITEMS_PER_LEVEL; ++i) {
 		// pick a random room
 		Room* rm = random_room_in_level(lvl);
 		// pick a random location
 		Pos loc = random_position_in_room(rm);
 		// place the item
-		Item i = ITEMCATALOG[rand_between(0, sizeof(ITEMCATALOG) / sizeof(ITEMCATALOG[0]) - 1)];
+		Item i = ITEMCATALOG[depth][rand_between(0, 9)];//sizeof(ITEMCATALOG) / sizeof(ITEMCATALOG[0]) - 1)];
 		Tile* t = &lvl->map[loc.y][loc.x];
 		if (!t->items) {
 			t->items = item_vector_create();
@@ -163,8 +163,11 @@ void place_monsters(Level* lvl, int depth) {
 		} while (
 			monster_at(lvl->monsters, loc.y, loc.x) > -1 			
 		);//TODO NO overlaping monsters and player
-		// place the item
+		// place the monster
 		Creature c = CREATURE_CATALOG[depth][rand_between(0, 2)];//sizeof(CREATURE_CATALOG[0]) / sizeof(CREATURE_CATALOG[0][0]) - 1)];
+		if (i == 0 && depth == 4) {
+			c = QOMNIPOTENT;
+		}
 		c.y = loc.y;
 		c.x = loc.x;
 		creature_add(lvl->monsters, c);

@@ -18,6 +18,8 @@ Game* game_init(void) {
 		.maxhp = 20,
 		.hp = 20,
 		.thac0 = 20,
+		.xp = 0,
+		.level = 1,
 		.armorclass = 10,
 		.max_attack = 3,
 		.effect = NONE,
@@ -96,6 +98,7 @@ void attempt_up_stairs(Creature* player) {
 	if (game->level->map[player->y][player->x].symbol != '<') {
 		return; //no downstairs at players tile.
 	} else if (game->current_depth == 0) {
+		bool retrieved = false;
 		return;
 		//TODO: end the game?
 	} else {		

@@ -59,7 +59,7 @@ void game_loop(void) {
         case 'm': case 'M':
             advanced_message_log();
             break;
-        case 'g': case 'G':
+        case 't': case 'T':
             turn_taken = pick_up_item(player);
             break;
         case 'i': case 'I':
@@ -72,11 +72,15 @@ void game_loop(void) {
                 "  (u) to open/close the helper window.\n"
                 "  (i) to open/close the inventory.\n"
                 "  (p) to open/close the messages.\n"
-                "  (g) to pick up an item.\n"
+                "  (t) to pick up an item.\n"
                 "  (r) to drop an item.\n"
                 "  (f) to equip/unequip item.\n"
                 "  (m) to see more actual messages.\n"
-                "  (x) to use magic items."
+                "  (x) to use magic items.\n"
+                "  (o) to attempt go up-stairs.\n"
+                "  (l) to attempt go down-stairs.\n"
+                "  (w)(a)(s)(d)/arrow-keys to move orthogonally.\n"
+                "  (g)(h)(b)(n) to move diagonally.\n"
             );
             break;
         case KEY_UP: case 'w': case 'W':
@@ -90,6 +94,18 @@ void game_loop(void) {
             break;
         case KEY_RIGHT: case 'd': case 'D':
             turn_taken = attempt_move(player, 0, 1);
+            break;
+        case 'g': case 'G':
+            turn_taken = attempt_move(player, -1, -1);
+            break;
+        case 'h': case 'H':
+            turn_taken = attempt_move(player, -1, 1);
+            break;
+        case 'b': case 'B':
+            turn_taken = attempt_move(player, 1, -1);
+            break;
+        case 'n': case 'N':
+            turn_taken = attempt_move(player, 1, 1);
             break;
         case 'l':   case 'L':
             attempt_down_stairs(player);

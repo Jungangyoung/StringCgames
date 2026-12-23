@@ -48,9 +48,11 @@ void draw_status_bar() {
 			fx = "";
 			break;
 	}
-	mvprintw(0, 0, "HP:%2d/%2d AC:%2d ATK:1-%d %s   Halloechen, Butterfly!", player->hp, player->maxhp, player->armorclass, player->max_attack, fx);
+	mvprintw(0, 0, "[LEVEL:%d] [HP:%2d/%2d] [AC:%2d] [ATK:1-%d] [XP:%d] %s {Butter}", 
+		player->level, player->hp, player->maxhp, 
+		player->armorclass, player->max_attack, player->xp, fx);
 	attron(COLOR_PAIR(PLAYER_TILE));
-	mvprintw(0, 65, "Level: %d %4d", game->current_depth+1, game->turn);
+	mvprintw(0, 65, "FLOOR: %d %4d", game->current_depth+1, game->turn);
 	attroff(COLOR_PAIR(PLAYER_TILE));
 }
 
