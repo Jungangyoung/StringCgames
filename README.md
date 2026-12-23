@@ -7,6 +7,10 @@ Arrow keys and WASD to move the butterfly!
 
 'q' to the exit game dialogue.
 
+23.12
+
+added monsters variants per level!
+
 22.12.26
 
 fixed placing monsters, update item using,  colors
