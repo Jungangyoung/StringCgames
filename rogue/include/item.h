@@ -1,0 +1,51 @@
+#ifndef ITEM_H
+#define ITEM_H
+
+#define ITEM_MAX_IN_VECTOR 21
+
+typedef enum item_type item_type;
+enum item_type { WEAPON, ARMOR, NON_EQUIPPABLE };
+typedef enum magic_type magic_type;
+enum magic_type { NONE, HEAL, TELEPORT, LIGHT, MAPPING, INVISIBILITY, STRENGTH };
+
+typedef struct Item Item;
+struct Item {
+	char symbol;
+	char* name;
+	short color;
+	item_type type;
+	magic_type magic;
+	int power;
+	bool equipped;
+};
+
+#define LONGSWORD (Item) {'/', "longsword", CP_GRAY, WEAPON, NONE, 8, false}
+#define HAND_AXE (Item) {'|', "hand axe", CP_GRAY, WEAPON, NONE, 6,false}
+#define LEATHER_ARMOR (Item) {'(', "leather armor", CP_GRAY, ARMOR, NONE, 3, false}
+#define CHAIN_MAIL (Item) {'{', "chain mail", CP_GRAY, ARMOR, NONE, 5, false}
+#define SCROLL_TELEPORT (Item) {'?', "scroll of teleport", CP_BULU, NON_EQUIPPABLE, TELEPORT, false}
+#define SCROLL_LIGHT (Item) {'*', "scroll of light", CP_BULU, NON_EQUIPPABLE, LIGHT, false}
+#define SCROLL_MAPPING (Item) {'~', "scroll of mapping", CP_BULU, NON_EQUIPPABLE, MAPPING, false}
+#define POTION_HEALING (Item) {'+', "potion of healing", CP_BULU, NON_EQUIPPABLE, HEAL, false}
+#define POTION_INVISIBILITY (Item) {'"', "potion of invisibility", CP_BULU, NON_EQUIPPABLE, INVISIBILITY, false}
+#define POTION_STRENGTH (Item) {'!', "potion of strength", CP_BULU, NON_EQUIPPABLE, STRENGTH, false}
+
+#define ITEMCATALOG (Item[]) {LONGSWORD, HAND_AXE, \
+	LEATHER_ARMOR, CHAIN_MAIL, \
+	SCROLL_TELEPORT, SCROLL_LIGHT, SCROLL_MAPPING, \
+	POTION_HEALING, POTION_INVISIBILITY, POTION_STRENGTH }
+
+// a variable-length collection of items
+typedef struct ItemVector ItemVector;
+struct ItemVector {
+	Item* items;
+	int count;
+};
+
+//functions
+ItemVector* item_vector_create(void);
+void item_vector_destroy(ItemVector*);
+bool item_add(ItemVector*, Item);
+bool item_remove(ItemVector*, int index);
+
+#endif

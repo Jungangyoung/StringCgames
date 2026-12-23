@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "rogue\\x64\\Debug\\rogue.obj",
+            "outputs": [
+                "rogue\\x64\\Debug\\rogue.cpp.obj.dt.module.json",
+                "rogue\\x64\\Debug\\rogue.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

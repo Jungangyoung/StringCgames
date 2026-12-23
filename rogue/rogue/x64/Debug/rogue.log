@@ -1,0 +1,14 @@
+﻿  creature.c
+C:\Users\sorou\source\repos\rogue\src\creature.c(13,2): warning C4133: "return": Inkompatible Typen - von "ItemVector *" zu "CreatureVector *"
+  draw.c
+  dungeon.c
+C:\Users\sorou\source\repos\rogue\src\dungeon.c(167,16): warning C4305: "Initialisierung": Verkürzung von "int" in "char"
+  game.c
+  item.c
+  main.c
+C:\Users\sorou\source\repos\rogue\src\main.c(11,11): warning C4244: "Funktion": Konvertierung von "time_t" in "unsigned int", möglicher Datenverlust
+  util.c
+C:\Users\sorou\source\repos\rogue\src\util.c(76,20): warning C4244: "Initialisierung": Konvertierung von "double" in "int", möglicher Datenverlust
+C:\Users\sorou\source\repos\rogue\src\util.c(77,21): warning C4244: "Initialisierung": Konvertierung von "double" in "int", möglicher Datenverlust
+  Code wird generiert...
+  rogue.vcxproj -> C:\Users\sorou\source\repos\rogue\x64\Debug\rogue.exe

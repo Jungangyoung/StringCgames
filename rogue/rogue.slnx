@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="rogue.vcxproj" Id="ddbf577b-2c84-4ec4-a1dd-997a1fbd319d" />
+</Solution>
