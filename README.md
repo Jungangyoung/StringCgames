@@ -13,6 +13,10 @@ fixed placing monsters, update item using,  colors
 
 more magic items!
 
+Added stairs, levels!
+
+TODO: dropped item not automatically equipped. KEY_ENTER, KEY_BACKSPACE not working?
+
 21.12.26:
 
 Added weapon armor effect, bug fixed statusbar.
