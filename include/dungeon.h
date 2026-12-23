@@ -3,9 +3,10 @@
 
 #define DN_HEIGHT 21
 #define DN_WIDTH 80
-#define DN_ROOMS_PER_LEVEL 8
+#define DN_DEPTH 5
+#define DN_ROOMS_PER_LEVEL 13
 #define DN_ITEMS_PER_LEVEL 30
-#define DN_CREATURES_PER_LEVEL 10
+#define DN_CREATURES_PER_LEVEL 20
 
 typedef struct Tile Tile;
 struct Tile {
@@ -30,11 +31,12 @@ struct Level {
 	Tile** map;
 	Room* rooms;
 	int num_rooms;
-	// monsters, items, etc
+	Pos down_stair;
+	Pos up_stair;
 	CreatureVector* monsters;
 };
 
-Level* level_init(void);
+Level* level_init(int depth);
 void level_destory(Level*);
 
 #endif

@@ -38,12 +38,20 @@ void draw_status_bar() {
 		case INVISIBILITY:
 			fx = "INVISIBLE";
 			break;
+		case LIGHT:
+			fx = "LIGHT";
+			break;
+		case MAPPING:
+			fx = "MAPPING";
+			break;
 		default:
 			fx = "";
 			break;
 	}
 	mvprintw(0, 0, "HP:%2d/%2d AC:%2d ATK:1-%d %s   Halloechen, Butterfly!", player->hp, player->maxhp, player->armorclass, player->max_attack, fx);
-	mvprintw(0, 76, "%4d", game->turn);
+	attron(COLOR_PAIR(PLAYER_TILE));
+	mvprintw(0, 65, "Level: %d %4d", game->current_depth, game->turn);
+	attroff(COLOR_PAIR(PLAYER_TILE));
 }
 
 void draw_map(Tile** map) {

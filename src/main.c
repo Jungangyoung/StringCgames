@@ -48,24 +48,24 @@ void game_loop(void) {
         bool turn_taken = false;
         clear();
         switch (ch) {
-        case 'q':
+        case 'q': case 'Q':
             game_over = dialog("Do you want to have a rest?");
             break;
-        case 'p': 
+        case 'p': case 'P':
             show_message_log();
             getch();
             clear();
             break;
-        case 'm':
+        case 'm': case 'M':
             advanced_message_log();
             break;
-        case 'g':
+        case 'g': case 'G':
             turn_taken = pick_up_item(player);
             break;
-        case 'i':
+        case 'i': case 'I':
             open_inventory(player);
             break;
-        case 'u':
+        case 'u': case 'U':
             splash_screen(
                 "Hey!This is a helper interface.\n\n"
                 //TODO fix the newline error.FIXED with doublebox!.
@@ -79,17 +79,23 @@ void game_loop(void) {
                 "  (x) to use magic items."
             );
             break;
-        case KEY_UP: case 'w':
+        case KEY_UP: case 'w': case 'W':
             turn_taken = attempt_move(player, -1, 0);
             break;
-        case KEY_DOWN: case 's':
+        case KEY_DOWN: case 's': case 'S':
             turn_taken = attempt_move(player, 1, 0);
             break;
-        case KEY_LEFT: case 'a':
+        case KEY_LEFT: case 'a': case 'A':
             turn_taken = attempt_move(player, 0, -1);
             break;
-        case KEY_RIGHT: case 'd':
+        case KEY_RIGHT: case 'd': case 'D':
             turn_taken = attempt_move(player, 0, 1);
+            break;
+        case 'l':   case 'L':
+            attempt_down_stairs(player);
+            break;
+        case 'o':   case 'O':
+            attempt_up_stairs(player);
             break;
         }
         if (turn_taken) {
@@ -112,6 +118,13 @@ void game_loop(void) {
         refresh();
         if (player->hp <= 0) {
             splash_screen("Next time better!");
+            game_over = true;
+        }
+        if (game->turn >= 10000) {
+            splash_screen(
+                "Ihr lebet!\n"
+                " You win!"
+            );
             game_over = true;
         }
         if (game_over)

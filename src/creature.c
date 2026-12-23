@@ -122,9 +122,7 @@ void open_inventory(Creature* c) {
 	// open a window
 	WINDOW* inv_win = newwin(23,80,1,0);
 	keypad(inv_win, true);
-	box(inv_win, 0, 0);
-	mvwprintw(inv_win, 0, 5, "INVENTORY");
-	mvwprintw(inv_win, 22, 1, "Press (d) to drop, (x) to use, (f) to wield/wear, or (i) to close the inventory");
+	
 	int ch = -1;
 	int selection = 0;
 	do {
@@ -134,6 +132,9 @@ void open_inventory(Creature* c) {
 			case 'r': 
 				if (c->inventory && c->inventory->count > 0) {
 					drop_item(c, selection);
+					for (int i = 0; i < c->inventory->count + 1 - selection; ++i) {
+						mvwprintw(inv_win, selection + i, 1, "%-78s", "");//blanking lines between
+					}
 					mvwprintw(inv_win, c->inventory->count + 1, 1, "%-78s", "");
 					if (selection >= c->inventory->count) --selection;
 				}
@@ -147,6 +148,9 @@ void open_inventory(Creature* c) {
 				// use magic items
 				if (c->inventory && c->inventory->count > 0) {
 					use_item(c, selection);
+					for (int i = 0; i < c->inventory->count + 1 - selection; ++i) {
+						mvwprintw(inv_win, selection + i, 1, "%-78s", "");//blanking lines between
+					}
 					mvwprintw(inv_win, c->inventory->count + 1, 1, "%-78s", "");
 					if (selection >= c->inventory->count) --selection;
 				}
@@ -170,6 +174,9 @@ void open_inventory(Creature* c) {
 		}else {
 			mvwprintw(inv_win, 1, 1, "Player inventory is empty.");
 		}
+		box(inv_win, 0, 0);
+		mvwprintw(inv_win, 0, 5, "INVENTORY");
+		mvwprintw(inv_win, 22, 1, "Press (d) to drop, (x) to use, (f) to wield/wear, or (i) to close the inventory");
 		draw_status_bar();
 		refresh();
 		wrefresh(inv_win);
@@ -178,7 +185,7 @@ void open_inventory(Creature* c) {
 	clear();
 }
 
-void drop_item(Creature* c, int selection) {
+void drop_item(Creature* c, int selection) {//TODO: dropped an equipped item then reget it but not automatically equip?
 	Tile** map = game->level->map;
 	Tile* t = &map[c->y][c->x];
 	ItemVector* inv = c->inventory;
@@ -221,6 +228,13 @@ void use_item(Creature* c, int selection) {
 	case INVISIBILITY:
 		c->effect = INVISIBILITY;
 		c->effect_duration = 40;
+		break;
+	case LIGHT:
+		c->effect = LIGHT;
+		c->effect_duration = 30;
+		break;
+	case MAPPING:
+		reveal_map();
 		break;
 	default:
 		break;
