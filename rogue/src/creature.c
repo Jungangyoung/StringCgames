@@ -176,7 +176,7 @@ void open_inventory(Creature* c) {
 		}
 		box(inv_win, 0, 0);
 		mvwprintw(inv_win, 0, 5, "INVENTORY");
-		mvwprintw(inv_win, 22, 1, "Press (d) to drop, (x) to use, (f) to wield/wear, or (i) to close the inventory");
+		mvwprintw(inv_win, 22, 1, "Press (r) to drop, (x) to use, (f) to wield/wear, or (i) to close the inventory");
 		draw_status_bar();
 		refresh();
 		wrefresh(inv_win);
