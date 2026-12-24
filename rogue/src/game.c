@@ -1,3 +1,4 @@
+#define _CRTDBG_MAP_ALLOC
 #include "game.h"
 
 Game* game_init(void) {
@@ -26,6 +27,8 @@ Game* game_init(void) {
 		.effect_duration = 0
 	};
 	game->turn = 0;
+	game->monsters_defeated = 0;
+	game->deepest_level_reached = 1;
 	game->status_log = calloc(24, sizeof(char*));
 	game->status_log[0] = _strdup("Welcome!");
 	game->status_log[1] = _strdup("Press (u) for help, or (p) to see all messages.");
@@ -36,7 +39,12 @@ Game* game_init(void) {
 }
 
 void game_destory(Game* game) {
-	level_destory(game->level);
+	for (int i = 0; i < DN_DEPTH; ++i) {
+		if (game->all_levels[i]) {
+			level_destroy(game->all_levels[i]);
+		}
+	}
+	free(game->all_levels);
 	for (int i = 0; i < 24; ++i) {
 		if (game->status_log[i]) {
 			free(game->status_log[i]);
@@ -88,6 +96,10 @@ void attempt_down_stairs(Creature* player) {
 			game->all_levels[game->current_depth+1] = level_init(game->current_depth+1);
 		}
 		game->current_depth += 1;
+		if (game->deepest_level_reached < game->current_depth + 1) {
+			game->deepest_level_reached = game->current_depth + 1;
+		}
+
 		game->level = game->all_levels[game->current_depth];
 		game->player.y = game->level->up_stair.y;
 		game->player.x = game->level->up_stair.x;
@@ -99,8 +111,35 @@ void attempt_up_stairs(Creature* player) {
 		return; //no downstairs at players tile.
 	} else if (game->current_depth == 0) {
 		bool retrieved = false;
+		for(int i = 0; i<player->inventory->count; ++i) {
+			if (player->inventory->items[i].symbol == '*') {
+				retrieved = true;//" ' difference...
+			}
+		}
+		char finalmessage[256];
+		if (retrieved) {
+			//splash_screen("BUTTERFLY YOU WIN!!!\n");
+			snprintf(finalmessage, 254,
+				" BUTTERFLY YOU WIN!!!\n\n"
+				"  You retrieved the Pearl of Light and escaped the dungeon.\n"
+				"  having played %d turns and defeated %d monsters.\n"
+				"  You have reached floor %d of the dungeon.\n",
+				game->turn, game->monsters_defeated, game->deepest_level_reached
+			);
+		} else {
+			//splash_screen("Hae......You need to find the Pearl...\n");
+			snprintf(finalmessage, 254,
+				" ...\n\n"
+				"  You escaped the dungeon without the Pearl...\n"
+				"  having played %d turns and defeated %d monsters.\n"
+				"  You have reached floor %d of the dungeon.\n",
+				game->turn, game->monsters_defeated, game->deepest_level_reached
+			);
+		}
+		finalmessage[255] = '\0';
+		splash_screen(finalmessage);
+		game->current_depth -= 1;
 		return;
-		//TODO: end the game?
 	} else {		
 		game->current_depth -= 1;
 		game->level = game->all_levels[game->current_depth];

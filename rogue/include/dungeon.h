@@ -37,6 +37,6 @@ struct Level {
 };
 
 Level* level_init(int depth);
-void level_destory(Level*);
+void level_destroy(Level*);
 
 #endif

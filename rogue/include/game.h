@@ -30,6 +30,8 @@ struct Game {
     char** status_log;
     int last_status_index;
     int previous_last_status;
+    int monsters_defeated;
+    int deepest_level_reached;
 };
 
 //constructor + decustructor
@@ -37,6 +39,8 @@ Game* game_init(void);
 void game_destory(Game*);
 
 // functions
+void splash_screen(char* message);
+
 void show_message_log(void);
 void advanced_message_log(void);
 void flush_message_log(void);

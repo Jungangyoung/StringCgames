@@ -1,3 +1,4 @@
+#define _CRTDBG_MAP_ALLOC
 #include "game.h"
 
 Game* game;
@@ -66,6 +67,7 @@ bool attempt_move(Creature* c, int dy, int dx) {
 		
 		}
 		if (m->hp <= 0) {
+			game->monsters_defeated += 1;
 			char message[80];//message buffer
 			snprintf(message, 80, "You defeat the %s", m->name);
 			add_message(message);
@@ -139,9 +141,9 @@ void open_inventory(Creature* c) {
 			case 'r': 
 				if (c->inventory && c->inventory->count > 0) {
 					drop_item(c, selection);
-					for (int i = 0; i < c->inventory->count + 1 - selection; ++i) {
+					/*for (int i = 0; i < c->inventory->count + 1 - selection; ++i) {
 						mvwprintw(inv_win, selection + i, 1, "%-78s", "");//blanking lines between
-					}
+					}*/
 					mvwprintw(inv_win, c->inventory->count + 1, 1, "%-78s", "");
 					if (selection >= c->inventory->count) --selection;
 				}
@@ -155,9 +157,7 @@ void open_inventory(Creature* c) {
 				// use magic items
 				if (c->inventory && c->inventory->count > 0) {
 					use_item(c, selection);
-					for (int i = 0; i < c->inventory->count + 1 - selection; ++i) {
-						mvwprintw(inv_win, selection + i, 1, "%-78s", "");//blanking lines between
-					}
+					//blank the last line.
 					mvwprintw(inv_win, c->inventory->count + 1, 1, "%-78s", "");
 					if (selection >= c->inventory->count) --selection;
 				}
@@ -166,6 +166,8 @@ void open_inventory(Creature* c) {
 		
 		if (c->inventory && c->inventory->count>0) {
 			for (int i = 0; i < c->inventory->count; ++i) {	
+				//blank the line
+				mvwprintw(inv_win, i+1, 1, "%-78s", "");
 				if (c->inventory->items[i].equipped) {
 					wattron(inv_win, COLOR_PAIR(CP_BULU));
 				}

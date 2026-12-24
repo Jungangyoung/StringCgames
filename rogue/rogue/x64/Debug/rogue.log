@@ -1,2 +1,3 @@
-﻿  game.c
+﻿  creature.c
+C:\Users\sorou\source\repos\rogue\src\creature.c(14,2): warning C4133: "return": Inkompatible Typen - von "ItemVector *" zu "CreatureVector *"
   rogue.vcxproj -> C:\Users\sorou\source\repos\rogue\x64\Debug\rogue.exe

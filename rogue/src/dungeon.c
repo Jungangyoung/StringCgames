@@ -1,3 +1,4 @@
+#define _CRTDBG_MAP_ALLOC
 #include "game.h"
 
 void generate_map(Level* lvl);
@@ -127,7 +128,7 @@ void mine_corridor(Level* lvl, Room a, Room b) {
 }
 
 
-void level_destory(Level* level) {
+void level_destroy(Level* level) {
 	for (int i = 0; i < DN_HEIGHT; ++i) {
 		free(level->map[i]);
 	}

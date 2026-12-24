@@ -1,3 +1,4 @@
+#define _CRTDBG_MAP_ALLOC
 #include "game.h"
 
 ItemVector* item_vector_create(void) {

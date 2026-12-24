@@ -1,13 +1,20 @@
-
+#define _CRTDBG_MAP_ALLOC
+#include <stdlib.h>
+#include <crtdbg.h>
 #include "game.h"
 
 //Declaration
 void game_loop(void);
-void splash_screen(char* message);
 bool dialog(char* message);
 Game* game;
 
 int main() {
+    // Enable memory leak detection
+    _CrtSetDbgFlag(
+        _CRTDBG_ALLOC_MEM_DF |
+        _CRTDBG_LEAK_CHECK_DF
+    );
+
     srand(time(NULL));
     initscr(); // pdcurses takes over the console
     curs_set(0);//cursor invisible
@@ -32,7 +39,7 @@ int main() {
     game = game_init();
     game_loop();
     game_destory(game);
-
+    game = NULL;
     endwin();// return console to terminal
     return 0;
 }
@@ -112,6 +119,8 @@ void game_loop(void) {
             break;
         case 'o':   case 'O':
             attempt_up_stairs(player);
+            if (game->current_depth < 0)
+                game_over = true;
             break;
         }
         if (turn_taken) {

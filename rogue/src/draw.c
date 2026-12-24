@@ -1,3 +1,4 @@
+#define _CRTDBG_MAP_ALLOC
 #include "game.h"
 
 void draw_map(Tile** map);
