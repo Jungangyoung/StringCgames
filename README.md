@@ -9,6 +9,8 @@ Arrow keys and WASD to move the butterfly!
 
 23.12
 
+game Engine bare bone complete.
+
 added monsters variants per level!
 
 added bosses , boss item.
