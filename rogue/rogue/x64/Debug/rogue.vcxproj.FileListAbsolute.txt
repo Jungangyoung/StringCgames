@@ -1,1 +1,2 @@
 C:\Users\sorou\source\repos\rogue\x64\Debug\pdcurses.dll
+C:\Users\sorou\source\repos\rogue\rogue\x64\Debug\rogue.vcxproj.Up2Date

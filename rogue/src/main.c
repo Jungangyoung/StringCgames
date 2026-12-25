@@ -53,7 +53,8 @@ void game_loop(void) {
     draw_everything();
 
     int ch;
-    while (ch = getch()) {
+    while (true) {
+        ch = getch();
         bool game_over = false;
         bool turn_taken = false;
         clear();
