@@ -7,6 +7,10 @@ Arrow keys and WASD to move the butterfly!
 
 'q' to the exit game dialogue.
 
+25.12
+
+sdl3 rendering test.
+
 24.12
 
 fixing memory leaks.
