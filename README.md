@@ -9,7 +9,9 @@ Arrow keys and WASD to move the butterfly!
 
 24.12
 
-fixing memory leaks
+fixing memory leaks.
+
+so many memory leaks... also need to fix the main loop. exit game and windows resize....
 
 23.12
 
