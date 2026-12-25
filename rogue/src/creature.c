@@ -8,13 +8,24 @@ void use_item(Creature* c, int selection);
 void equip_item(Creature* c, int selection);
 
 CreatureVector* creature_vector_create(void) {
-	ItemVector* vec = calloc(1, sizeof(CreatureVector));
-	vec->items = calloc(DN_CREATURES_PER_LEVEL, sizeof(Creature));
-	vec->count = 0;
+	CreatureVector* vec = calloc(1, sizeof(CreatureVector));
+
+	if (vec == NULL)
+		return NULL;
+
+	vec->creatures = calloc(DN_CREATURES_PER_LEVEL, sizeof(Creature));
+
+	if (vec->creatures == NULL) {
+		free(vec);
+		return NULL;
+	}
+
 	return vec;
 }
 
-void creature_vector_destory(CreatureVector* vec) {
+void creature_vector_destroy(CreatureVector* vec) {
+	if (vec == NULL)
+		return;
 	free(vec->creatures);
 	free(vec);
 }
@@ -317,47 +328,90 @@ int monster_at(CreatureVector* vec, int y, int x) {
 	return -1;//-1 means outb of monster index, which means in this case no monster there.
 }
 
-void monsters_move() {
+
+void monsters_move(void) {
 	Creature* p = &game->player;
-	//loop over all monsters
+
+	// Get the monster vector.
 	CreatureVector* vec = game->level->monsters;
+
+	// Loop over all monsters.
 	for (int i = 0; i < vec->count; ++i) {
+
 		Creature* m = &vec->creatures[i];
-		//cansee player?
-		if (p->effect != INVISIBILITY && can_see(m->y, m->x, p->y, p->x, MONSTER_VIS_RANGE)) {
-			//if yes, draw a line to player.
+
+		// Can the monster see the player?
+		if (p->effect != INVISIBILITY &&
+			can_see(m->y, m->x, p->y, p->x, MONSTER_VIS_RANGE)) {
+
+			// Draw a line from the monster to the player.
 			PosArray mline = line(m->y, m->x, p->y, p->x);
-			//try to move to the next position in line.
-			Pos point = mline.positions[1];
-			if (monster_at(vec, point.y, point.x) >= 0) {
-				//do nothing, another monster occupys the spot.
+
+			// Check that the line was created successfully.
+			if (mline.positions == NULL || mline.count < 2) {
+				free(mline.positions);
 				continue;
 			}
+
+			// Try to move to the next position in the line.
+			Pos point = mline.positions[1];
+
+			// Is another monster occupying that position?
+			if (monster_at(vec, point.y, point.x) >= 0) {
+
+				// Do nothing; another monster occupies the spot.
+				free(mline.positions);
+				continue;
+			}
+
+			// Is the next position occupied by the player?
 			else if (p->y == point.y && p->x == point.x) {
+
 				int roll = rand_between(1, m->thac0);
 				int tohit = m->thac0 - p->armorclass;
+
 				if (roll >= tohit) {
-					// hit!
+
+					// Hit!
 					int damage = rand_between(1, m->max_attack);
 					p->hp -= damage;
-					char message[80];//message buffer
-					snprintf(message, 80, "%s %s the player for %d damage", m->name, m->attack_verb, damage);
-					add_message(message);
-				}else {
-					char message[80];//message buffer
-					snprintf(message, 80, "You dodge the attack from %s", m->name);
+
+					char message[80];
+					snprintf(message, sizeof(message),
+						"%s %s the player for %d damage",
+						m->name, m->attack_verb, damage);
+
 					add_message(message);
 				}
+				else {
+
+					char message[80];
+					snprintf(message, sizeof(message),
+						"You dodge the attack from %s", m->name);
+
+					add_message(message);
+				}
+
+				// Check whether the player has been defeated.
 				if (p->hp <= 0) {
-					char message[80];//message buffer
-					snprintf(message, 80, "You are defeated by %s", m->name);
+
+					char message[80];
+					snprintf(message, sizeof(message),
+						"You are defeated by %s", m->name);
+
 					add_message(message);
 				}
+
+				free(mline.positions);
 				continue;
 			}
-			//move the monster to the point.
+
+			// Move the monster to the next position.
 			m->y = point.y;
 			m->x = point.x;
+
+			// Release the dynamically allocated line.
+			free(mline.positions);
 		}
 	}
 }

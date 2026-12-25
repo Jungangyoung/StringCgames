@@ -6,7 +6,7 @@ void mine_rectangle(Level* level, int starty, int startx, int endy, int endx);
 Room random_room(Level* lvl);
 bool overlaps_existing_room(Level* lvl, Room r);
 void mine_corridor(Level* lvl, Room a, Room b);
-void place_items(Level* lvl, int depth);
+bool place_items(Level* lvl, int depth);
 void place_monsters(Level* lvl, int depth);
 
 Level* level_init(int depth) {
@@ -128,30 +128,69 @@ void mine_corridor(Level* lvl, Room a, Room b) {
 }
 
 
+
 void level_destroy(Level* level) {
-	for (int i = 0; i < DN_HEIGHT; ++i) {
-		free(level->map[i]);
+
+	if (level == NULL)
+		return;
+
+	// Destroy item vectors inside every tile
+	for (int y = 0; y < DN_HEIGHT; ++y) {
+		for (int x = 0; x < DN_WIDTH; ++x) {
+
+			if (level->map[y][x].items != NULL) {
+				item_vector_destroy(level->map[y][x].items);
+			}
+		}
+
+		free(level->map[y]);
 	}
+
 	free(level->map);
+
+	// Destroy monster vector
+	creature_vector_destroy(level->monsters);
+
 	free(level->rooms);
 	free(level);
 }
 
-void place_items(Level* lvl, int depth) {
-	for (int i = 0; i < DN_ITEMS_PER_LEVEL; ++i) {
-		// pick a random room
-		Room* rm = random_room_in_level(lvl);
-		// pick a random location
-		Pos loc = random_position_in_room(rm);
-		// place the item
-		Item i = ITEMCATALOG[depth][rand_between(0, 9)];//sizeof(ITEMCATALOG) / sizeof(ITEMCATALOG[0]) - 1)];
-		Tile* t = &lvl->map[loc.y][loc.x];
-		if (!t->items) {
-			t->items = item_vector_create();
-		}
-		item_add(t->items, i);
-	}
+
+
+bool place_items(Level* lvl, int depth) {
+
+    for (int i = 0; i < DN_ITEMS_PER_LEVEL; ++i) {
+
+        // Pick a random room.
+        Room* rm = random_room_in_level(lvl);
+
+        // Pick a random location.
+        Pos loc = random_position_in_room(rm);
+
+        // Select an item.
+        Item item = ITEMCATALOG[depth][rand_between(0, 9)];
+
+        Tile* tile = &lvl->map[loc.y][loc.x];
+
+        // Create item vector if necessary.
+        if (tile->items == NULL) {
+
+            tile->items = item_vector_create();
+
+            if (tile->items == NULL) {
+                return false;
+            }
+        }
+
+        // Add item.
+        if (!item_add(tile->items, item)) {
+            return false;
+        }
+    }
+
+    return true;
 }
+
 
 void place_monsters(Level* lvl, int depth) {
 	for (int i = 0; i < DN_CREATURES_PER_LEVEL; ++i) {

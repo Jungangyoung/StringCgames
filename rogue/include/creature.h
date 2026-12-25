@@ -66,7 +66,7 @@ bool pick_up_item(Creature* c);
 void open_inventory(Creature* c);
 
 CreatureVector* creature_vector_create(void);
-void creature_vector_destory(CreatureVector*);
+void creature_vector_destroy(CreatureVector*);
 void creature_add(CreatureVector*, Creature);
 void creature_remove(CreatureVector*, int index);
 

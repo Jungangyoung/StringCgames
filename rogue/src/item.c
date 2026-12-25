@@ -1,16 +1,33 @@
 #define _CRTDBG_MAP_ALLOC
 #include "game.h"
 
+
 ItemVector* item_vector_create(void) {
+
 	ItemVector* vec = calloc(1, sizeof(ItemVector));
+
+	if (vec == NULL)
+		return NULL;
+
 	vec->items = calloc(ITEM_MAX_IN_VECTOR, sizeof(Item));
-	vec->count = 0;
+
+	if (vec->items == NULL) {
+		free(vec);
+		return NULL;
+	}
+
 	return vec;
 }
+
 void item_vector_destroy(ItemVector* vec) {
+
+	if (vec == NULL)
+		return;
+
 	free(vec->items);
 	free(vec);
 }
+
 
 bool item_add(ItemVector* vec, Item item) {
 	if (vec->count >= ITEM_MAX_IN_VECTOR) {

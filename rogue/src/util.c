@@ -21,16 +21,28 @@ Pos random_position_in_room(Room* r) {
 	return (Pos) { y, x };
 }
 
+
 PosArray line(int ay, int ax, int by, int bx) {
+
 	int n = num_steps(ay, ax, by, bx);
+
 	Pos* points = calloc(n + 1, sizeof(Pos));
+
+	if (points == NULL) {
+		return (PosArray) { NULL, 0 };
+	}
+
 	for (int step = 0; step <= n; ++step) {
-		double t = (n==0) ? 0.0 : (double)step / n;
+
+		double t = (n == 0) ? 0.0 : (double)step / n;
+
 		points[step].y = interpolate(ay, by, t);
 		points[step].x = interpolate(ax, bx, t);
 	}
+
 	return (PosArray) { points, n + 1 };
 }
+
 
 int num_steps(int ay, int ax, int by, int bx) {
 	int ydist = abs(ay - by);
@@ -44,23 +56,39 @@ int interpolate(int from, int to, double t) {
 	return from + int_diff;
 }
 
+
 bool can_see(int ay, int ax, int by, int bx, double range) {
+
 	Tile** map = game->level->map;
 	PosArray ln = line(ay, ax, by, bx);
+
+	bool visible = false;
+
 	for (int i = 0; i < ln.count; ++i) {
-		double dist = hypot((double)ln.positions[i].y - ay, (double)ln.positions[i].x - ax);
-		if (dist > range) {
-			return false;
+
+		double dist = hypot(
+			(double)ln.positions[i].y - ay,
+			(double)ln.positions[i].x - ax
+		);
+
+		if (dist > range)
+			break;
+
+		if (ln.positions[i].y == by &&
+			ln.positions[i].x == bx) {
+			visible = true;
+			break;
 		}
-		if (ln.positions[i].y == by && ln.positions[i].x == bx) {
-			return true;
-		}
-		if (map[ln.positions[i].y][ln.positions[i].x].transparent != true) {
-			return false;
-		}
+
+		if (!map[ln.positions[i].y][ln.positions[i].x].transparent)
+			break;
 	}
-	return false;
+
+	free(ln.positions);
+
+	return visible;
 }
+
 
 void do_fov(void) {
 	Tile** map = game->level->map;

@@ -3,24 +3,27 @@
 #include <crtdbg.h>
 #include "game.h"
 
+
 //Declaration
 void game_loop(void);
 bool dialog(char* message);
 Game* game;
 
 int main() {
+    
     // Enable memory leak detection
     _CrtSetDbgFlag(
         _CRTDBG_ALLOC_MEM_DF |
         _CRTDBG_LEAK_CHECK_DF
     );
-
-    srand(time(NULL));
+    srand((unsigned int)time(NULL));
     initscr(); // pdcurses takes over the console
+    cbreak();
     curs_set(0);//cursor invisible
     noecho();//do not show user input on screen
     keypad(stdscr, TRUE);// allow special keys
-
+    int height, width;
+    getmaxyx(stdscr, height, width);
     if (!has_colors() && can_change_color()) {
         printf("Oops no colors! Exiting.");
         return 1;
