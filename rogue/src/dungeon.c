@@ -1,4 +1,4 @@
-#define _CRTDBG_MAP_ALLOC
+//#define _CRTDBG_MAP_ALLOC
 #include "game.h"
 
 void generate_map(Level* lvl);
@@ -29,7 +29,7 @@ Level* level_init(int depth) {
 		.walkable = true
 	};
 	// place the downstairs
-	if (depth < DN_DEPTH - 1) {
+	if (depth < DN_DEPTH) {
 		level->down_stair = random_position_in_room(&level->rooms[DN_ROOMS_PER_LEVEL - 1]);
 		level->map[level->down_stair.y][level->down_stair.x] = (Tile){
 			.symbol = '>',

@@ -28,7 +28,7 @@ struct Creature {
 //animal
 #define MONSY (Creature) {'&', "monsy", PLAYER_TILE, "bites", 2, 4, 2, 2, 20, 200, 0, 0, 0, 0}
 #define ROBBY (Creature) {'#', "robby", PLAYER_TILE, "scratches", 4, 4, 4, 4, 20, 400, 0, 0, 0, 0}
-#define LIONY (Creature) {'´', "liony", PLAYER_TILE, "claws", 6, 6, 5, 5, 20, 800, 0, 0, 0, 0}
+#define LIONY (Creature) {'@', "liony", PLAYER_TILE, "claws", 6, 6, 5, 5, 20, 800, 0, 0, 0, 0}
 #define SNAKY (Creature) {'=', "snaky", PLAYER_TILE, "bites", 8, 6, 7, 7, 20, 1600, 0, 0, 0, 0}
 #define BEATY (Creature) {'-', "beaty", PLAYER_TILE, "mauls", 10, 9, 10, 10, 20, 3200, 0, 0, 0, 0}
 //godlike

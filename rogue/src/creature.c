@@ -1,4 +1,4 @@
-#define _CRTDBG_MAP_ALLOC
+//#define _CRTDBG_MAP_ALLOC
 #include "game.h"
 
 Game* game;
@@ -444,6 +444,16 @@ void add_xp(int xp) {
 			break;
 		case 5:
 			if (player->xp >= 32000) {
+				levels_gained += 1;
+			}
+			break;
+		case 6:
+			if (player->xp >= 64000) {
+				levels_gained += 1;
+			}
+			break;
+		case 7:
+			if (player->xp >= 128000) {
 				levels_gained += 1;
 			}
 			break;

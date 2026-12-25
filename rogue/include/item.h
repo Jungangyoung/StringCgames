@@ -32,7 +32,7 @@ struct Item {
 #define PLATE_MAIL (Item) {'3', "plate mail", CP_GRAY, ARMOR, NONE, 9, false}
 
 #define SCROLL_TELEPORT (Item) {'?', "scroll of teleport", CP_BULU, NON_EQUIPPABLE, TELEPORT, false}
-#define SCROLL_LIGHT (Item) {'`', "scroll of light", CP_BULU, NON_EQUIPPABLE, LIGHT, false}
+#define SCROLL_LIGHT (Item) {'$', "scroll of light", CP_BULU, NON_EQUIPPABLE, LIGHT, false}
 #define SCROLL_MAPPING (Item) {'~', "scroll of mapping", CP_BULU, NON_EQUIPPABLE, MAPPING, false}
 #define POTION_HEALING (Item) {'+', "potion of healing", CP_BULU, NON_EQUIPPABLE, HEAL, false}
 #define POTION_INVISIBILITY (Item) {'"', "potion of invisibility", CP_BULU, NON_EQUIPPABLE, INVISIBILITY, false}

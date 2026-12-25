@@ -1,4 +1,4 @@
-#define _CRTDBG_MAP_ALLOC
+//#define _CRTDBG_MAP_ALLOC
 #include "game.h"
 
 Game* game_init(void) {
@@ -16,8 +16,8 @@ Game* game_init(void) {
 		.x = game->level->up_stair.x,
 		.symbol = '%',
 		.inventory = item_vector_create(),
-		.maxhp = 20,
-		.hp = 20,
+		.maxhp = 50,
+		.hp = 50,
 		.thac0 = 20,
 		.xp = 0,
 		.level = 1,
