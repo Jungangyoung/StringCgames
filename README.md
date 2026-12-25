@@ -11,6 +11,8 @@ Arrow keys and WASD to move the butterfly!
 
 sdl3 rendering test.
 
+balancing game: healing power->25 hp , DN CREATURE PER LEVEL -> 30 !
+
 24.12
 
 fixing memory leaks.
