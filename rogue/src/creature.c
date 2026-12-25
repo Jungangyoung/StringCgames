@@ -229,7 +229,7 @@ void use_item(Creature* c, int selection) {
 		return;
 		break;
 	case HEAL:
-		c->hp += 10;
+		c->hp += 25;
 		if (c->hp > c->maxhp)
 			c->hp = c->maxhp;
 		break;
