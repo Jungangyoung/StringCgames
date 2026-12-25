@@ -7,6 +7,10 @@ Arrow keys and WASD to move the butterfly!
 
 'q' to the exit game dialogue.
 
+24.12
+
+fixing memory leaks
+
 23.12
 
 game Engine bare bone complete.
