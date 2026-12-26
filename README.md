@@ -13,6 +13,8 @@ sdl3 rendering test.
 
 balancing game: healing power->25 hp , DN CREATURE PER LEVEL -> 30 !
 
+new_project learning pointers and basics by minesweeper.
+
 24.12
 
 fixing memory leaks.
