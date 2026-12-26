@@ -8,14 +8,29 @@ bool game_init_sdl(struct Game* g) {
 
 	g->window = SDL_CreateWindow(WINDOW_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT, 0);
 	if (!g->window) {
-		fprintf(stderr, "Error creating SDL_Window: %s\n", SDL_GetError());
+		fprintf(stderr, "Error creating SDL window: %s\n", SDL_GetError());
 		return false;
 	}
 
 	g->renderer = SDL_CreateRenderer(g->window, "software");
 	if (!g->renderer) {
-		fprintf(stderr, "Error creating SDL_SoftwareRenderer: %s\n", SDL_GetError());
+		fprintf(stderr, "Error creating SDL software renderer: %s\n", SDL_GetError());
 		return false;
 	}
+
+	//temperory ImageLoad surface not in game loop, is preload
+	SDL_Surface* icon_surf = IMG_Load("C:\Users\sorou\source\repos\StringGraphicRogue\images\Star.png");
+	if (!icon_surf) {
+		fprintf(stderr, "Error creating icon surface: %s\n", SDL_GetError());
+		return false;
+	}
+	if (!SDL_SetWindowIcon(g->window, icon_surf)) {
+		fprintf(stderr, "Error setting window icon: %s\n", SDL_GetError());
+		SDL_DestroySurface(icon_surf);
+		return false;
+	}
+	SDL_DestroySurface(icon_surf);
+	icon_surf = NULL;
+
 	return true;
 }

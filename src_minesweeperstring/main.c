@@ -13,7 +13,10 @@ if (!renderer)
 #include<SDL3/SDL_main.h>
 #include "game.h"
 
-int main(void) {
+int main(int argc, char* argv[]) {
+    (void)argc;
+    (void)argv;
+
     bool exit_status = EXIT_FAILURE;
     
     struct Game* game = NULL;
