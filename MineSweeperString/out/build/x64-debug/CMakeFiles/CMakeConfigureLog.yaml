@@ -3609,8 +3609,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "C:/Users/sorou/source/repos/MineSweeperString/out/build/x64-debug/CMakeFiles/CMakeScratch/TryCompile-342fue"
-      binary: "C:/Users/sorou/source/repos/MineSweeperString/out/build/x64-debug/CMakeFiles/CMakeScratch/TryCompile-342fue"
+      source: "C:/Users/sorou/source/repos/MineSweeperString/out/build/x64-debug/CMakeFiles/CMakeScratch/TryCompile-6e5h9u"
+      binary: "C:/Users/sorou/source/repos/MineSweeperString/out/build/x64-debug/CMakeFiles/CMakeScratch/TryCompile-6e5h9u"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
       CMAKE_C_FLAGS_DEBUG: "/Zi /Ob0 /Od /RTC1"
@@ -3623,11 +3623,11 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/sorou/source/repos/MineSweeperString/out/build/x64-debug/CMakeFiles/CMakeScratch/TryCompile-342fue'
+        Change Dir: 'C:/Users/sorou/source/repos/MineSweeperString/out/build/x64-debug/CMakeFiles/CMakeScratch/TryCompile-6e5h9u'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja/ninja.exe" -v cmTC_4d950
-        [1/2] C:\\PROGRA~1\\MIB055~1\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo -D_MBCS  /DWIN32 /D_WINDOWS  /Zi /Ob0 /Od /RTC1 -MDd /showIncludes /FoCMakeFiles\\cmTC_4d950.dir\\CMakeCCompilerABI.c.obj /FdCMakeFiles\\cmTC_4d950.dir\\ /FS -c "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\share\\cmake-4.3\\Modules\\CMakeCCompilerABI.c"
-        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1952 --intdir=CMakeFiles\\cmTC_4d950.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100261~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100261~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~1\\MIB055~1\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_4d950.dir\\CMakeCCompilerABI.c.obj  /out:cmTC_4d950.exe /implib:cmTC_4d950.lib /pdb:cmTC_4d950.pdb /version:0.0 /machine:x64 /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja/ninja.exe" -v cmTC_0f5f1
+        [1/2] C:\\PROGRA~1\\MIB055~1\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\cl.exe  /nologo -D_MBCS  /DWIN32 /D_WINDOWS  /Zi /Ob0 /Od /RTC1 -MDd /showIncludes /FoCMakeFiles\\cmTC_0f5f1.dir\\CMakeCCompilerABI.c.obj /FdCMakeFiles\\cmTC_0f5f1.dir\\ /FS -c "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\share\\cmake-4.3\\Modules\\CMakeCCompilerABI.c"
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1952 --intdir=CMakeFiles\\cmTC_0f5f1.dir --rc=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100261~1.0\\x64\\rc.exe --mt=C:\\PROGRA~2\\WI3CF2~1\\10\\bin\\100261~1.0\\x64\\mt.exe --manifests  -- C:\\PROGRA~1\\MIB055~1\\18\\COMMUN~1\\VC\\Tools\\MSVC\\1452~1.370\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_0f5f1.dir\\CMakeCCompilerABI.c.obj  /out:cmTC_0f5f1.exe /implib:cmTC_0f5f1.lib /pdb:cmTC_0f5f1.pdb /version:0.0 /machine:x64 /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
         
       exitCode: 0
   -

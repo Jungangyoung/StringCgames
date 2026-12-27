@@ -3,7 +3,7 @@
 #include "SDL3/SDL_events.h"
 
 void game_events(struct Game* g);
-void game_draw(struct Game* g);
+void game_draw(const struct Game* g);
 
 bool game_new(struct Game** game) {
 	*game = calloc(1, sizeof(struct Game));//if it is not allocated, it just returns a nullptr.
@@ -74,10 +74,12 @@ void game_events(struct Game* g) {
 	}
 }
 
-void game_draw(struct Game* g) {
-	SDL_RenderClear(g->renderer);
+void game_draw(const struct Game* g) {
 
 	SDL_SetRenderDrawColor(g->renderer, 0, 0, 35, 255);
+
+
+	SDL_RenderClear(g->renderer);
 
 	border_draw(g->border);
 

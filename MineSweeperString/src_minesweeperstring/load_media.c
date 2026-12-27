@@ -11,14 +11,22 @@ bool load_media_sheet(SDL_Renderer* renderer, SDL_Texture** image, const char* f
 		*src_rects = NULL;
 	}
 
-	*image = IMG_LoadTexture(renderer, *file_path);
+	*image = IMG_LoadTexture(renderer, file_path);
 	if (!*image) {
 		fprintf(stderr, "Error loading Texture: %s\n", SDL_GetError());
 		return false;
 	}
 
-	int rows = (*image)->h / height;
-	int columns = (*image)->w / width;
+	float texture_width;
+	float texture_height;
+
+	if (!SDL_GetTextureSize(*image, &texture_width, &texture_height)) {
+		fprintf(stderr, "Error getting texture size: %s\n", SDL_GetError());
+		return false;
+	}
+
+	int rows = (int)texture_height / height;
+	int columns = (int)texture_width / width;
 
 	if (!SDL_SetTextureScaleMode(*image, SDL_SCALEMODE_NEAREST)) {
 		fprintf(stderr, "Error setting Texture scale mode: %s\n", SDL_GetError());
