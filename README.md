@@ -7,6 +7,10 @@ Arrow keys and WASD to move the butterfly!
 
 'q' to the exit game dialogue.
 
+26.12.26
+
+Window icon added!
+
 25.12
 
 sdl3 rendering test.
