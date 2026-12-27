@@ -79,6 +79,26 @@ build CMakeFiles\MineSweeperString.dir\src_minesweeperstring\game.c.obj: C_COMPI
   TARGET_PDB = MineSweeperString.pdb
   TARGET_SUPPORT_DIR = CMakeFiles\MineSweeperString.dir
 
+build CMakeFiles\MineSweeperString.dir\src_minesweeperstring\border.c.obj: C_COMPILER__MineSweeperString_unscanned_Debug C$:\Users\sorou\source\repos\MineSweeperString\src_minesweeperstring\border.c || cmake_object_order_depends_target_MineSweeperString
+  CONFIG = Debug
+  FLAGS = /DWIN32 /D_WINDOWS /Zi /Ob0 /Od /RTC1 -std:c11 -MDd
+  INCLUDES = -external:IC:\vcpkg\installed\x64-windows\include -external:W0
+  OBJECT_DIR = CMakeFiles\MineSweeperString.dir
+  OBJECT_FILE_DIR = CMakeFiles\MineSweeperString.dir\src_minesweeperstring
+  TARGET_COMPILE_PDB = CMakeFiles\MineSweeperString.dir\
+  TARGET_PDB = MineSweeperString.pdb
+  TARGET_SUPPORT_DIR = CMakeFiles\MineSweeperString.dir
+
+build CMakeFiles\MineSweeperString.dir\src_minesweeperstring\load_media.c.obj: C_COMPILER__MineSweeperString_unscanned_Debug C$:\Users\sorou\source\repos\MineSweeperString\src_minesweeperstring\load_media.c || cmake_object_order_depends_target_MineSweeperString
+  CONFIG = Debug
+  FLAGS = /DWIN32 /D_WINDOWS /Zi /Ob0 /Od /RTC1 -std:c11 -MDd
+  INCLUDES = -external:IC:\vcpkg\installed\x64-windows\include -external:W0
+  OBJECT_DIR = CMakeFiles\MineSweeperString.dir
+  OBJECT_FILE_DIR = CMakeFiles\MineSweeperString.dir\src_minesweeperstring
+  TARGET_COMPILE_PDB = CMakeFiles\MineSweeperString.dir\
+  TARGET_PDB = MineSweeperString.pdb
+  TARGET_SUPPORT_DIR = CMakeFiles\MineSweeperString.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target MineSweeperString
@@ -87,7 +107,7 @@ build CMakeFiles\MineSweeperString.dir\src_minesweeperstring\game.c.obj: C_COMPI
 #############################################
 # Link the executable MineSweeperString.exe
 
-build MineSweeperString.exe: C_EXECUTABLE_LINKER__MineSweeperString_Debug CMakeFiles\MineSweeperString.dir\src_minesweeperstring\main.c.obj CMakeFiles\MineSweeperString.dir\src_minesweeperstring\init_sdl.c.obj CMakeFiles\MineSweeperString.dir\src_minesweeperstring\game.c.obj | C$:\vcpkg\installed\x64-windows\debug\lib\pdcurses.lib C$:\vcpkg\installed\x64-windows\debug\lib\SDL3_image.lib C$:\vcpkg\installed\x64-windows\debug\lib\SDL3.lib C$:\Program$ Files\Microsoft$ Visual$ Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\manifest\segmentheap.manifest
+build MineSweeperString.exe: C_EXECUTABLE_LINKER__MineSweeperString_Debug CMakeFiles\MineSweeperString.dir\src_minesweeperstring\main.c.obj CMakeFiles\MineSweeperString.dir\src_minesweeperstring\init_sdl.c.obj CMakeFiles\MineSweeperString.dir\src_minesweeperstring\game.c.obj CMakeFiles\MineSweeperString.dir\src_minesweeperstring\border.c.obj CMakeFiles\MineSweeperString.dir\src_minesweeperstring\load_media.c.obj | C$:\vcpkg\installed\x64-windows\debug\lib\pdcurses.lib C$:\vcpkg\installed\x64-windows\debug\lib\SDL3_image.lib C$:\vcpkg\installed\x64-windows\debug\lib\SDL3.lib C$:\Program$ Files\Microsoft$ Visual$ Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\manifest\segmentheap.manifest
   CONFIG = Debug
   FLAGS = /DWIN32 /D_WINDOWS /Zi /Ob0 /Od /RTC1 -MDd
   LINK_FLAGS = /machine:x64 /debug /INCREMENTAL /subsystem:console

@@ -19,7 +19,10 @@ add_executable(MineSweeperString
     src_minesweeperstring/game.h 
     src_minesweeperstring/init_sdl.c 
     src_minesweeperstring/game.c
-)
+    src_minesweeperstring/border.c
+    src_minesweeperstring/border.h 
+    src_minesweeperstring/load_media.h 
+    src_minesweeperstring/load_media.c)
 
 set_property(TARGET MineSweeperString PROPERTY CXX_STANDARD 20)
 

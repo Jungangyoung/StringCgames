@@ -3,6 +3,7 @@
 #include "SDL3/SDL_events.h"
 
 void game_events(struct Game* g);
+void game_draw(struct Game* g);
 
 bool game_new(struct Game** game) {
 	*game = calloc(1, sizeof(struct Game));//if it is not allocated, it just returns a nullptr.
@@ -12,11 +13,17 @@ bool game_new(struct Game** game) {
 	}
 	struct Game* g = *game;//create a temperary...to dereference the double pointer.
 
+	g->is_running = true;
+	g->rows = 9;
+	g->columns = 9;
+
 	if (!game_init_sdl(g)) {
 		return false;
 	}
 
-	g->is_running = true;
+	if (!border_new(&g->border, g->renderer, g->rows, g->columns)) {
+		return false;
+	}
 
 	return true;
 }
@@ -24,6 +31,10 @@ bool game_new(struct Game** game) {
 void game_free(struct Game** game) {
 	if (*game) {
 		struct Game* g = *game;
+
+		if (g->border) {
+			border_free(&g->border);
+		}
 
 		if (g->renderer) {
 			SDL_DestroyRenderer(g->renderer);
@@ -63,14 +74,20 @@ void game_events(struct Game* g) {
 	}
 }
 
+void game_draw(struct Game* g) {
+	SDL_RenderClear(g->renderer);
+
+	SDL_SetRenderDrawColor(g->renderer, 0, 0, 35, 255);
+
+	border_draw(g->border);
+
+	SDL_RenderPresent(g->renderer);
+}
+
 void game_run(struct Game* g) {
 	while (g->is_running) {
 		game_events(g);
-
-		SDL_SetRenderDrawColor(g->renderer, 0, 0, 35, 255);
-		SDL_RenderClear(g->renderer);
-		//Draw
-		SDL_RenderPresent(g->renderer);
+		game_draw(g);
 		SDL_Delay(16);// Render Cool Down
 	}
 }
