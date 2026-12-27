@@ -7,6 +7,10 @@ Arrow keys and WASD to move the butterfly!
 
 'q' to the exit game dialogue.
 
+27.12.26
+
+Added border display
+
 26.12.26
 
 Window icon added!
