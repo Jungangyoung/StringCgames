@@ -6,6 +6,7 @@
 #include "board.h"
 #include "mines.h"
 #include "clock.h"
+#include "face.h"
 
 struct Game {// We need pointer to SDL window, pointer to SDL renderer.
 	SDL_Window* window;
@@ -14,6 +15,7 @@ struct Game {// We need pointer to SDL window, pointer to SDL renderer.
 	struct Board* board;
 	struct Mines* mines;
 	struct Clock* clock;
+	struct Face* face;
 	unsigned rows;
 	unsigned columns;
 	SDL_Event event;

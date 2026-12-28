@@ -29,7 +29,9 @@ add_executable(MineSweeperString
     src_minesweeperstring/mines.c 
     src_minesweeperstring/mines.h 
     src_minesweeperstring/clock.c 
-    src_minesweeperstring/clock.h)
+    src_minesweeperstring/clock.h 
+    src_minesweeperstring/face.h 
+    src_minesweeperstring/face.c)
 
 set_property(TARGET MineSweeperString PROPERTY CXX_STANDARD 20)
 
