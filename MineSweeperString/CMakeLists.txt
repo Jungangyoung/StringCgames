@@ -13,6 +13,7 @@ find_package(SDL3_image CONFIG REQUIRED)
 
 
 add_executable(MineSweeperString
+    resource.rc
     src_minesweeperstring/main.c
     src_minesweeperstring/main.h
     src_minesweeperstring/init_sdl.h 
@@ -22,7 +23,13 @@ add_executable(MineSweeperString
     src_minesweeperstring/border.c
     src_minesweeperstring/border.h 
     src_minesweeperstring/load_media.h 
-    src_minesweeperstring/load_media.c)
+    src_minesweeperstring/load_media.c 
+    src_minesweeperstring/board.h 
+    src_minesweeperstring/board.c  
+    src_minesweeperstring/mines.c 
+    src_minesweeperstring/mines.h 
+    src_minesweeperstring/clock.c 
+    src_minesweeperstring/clock.h)
 
 set_property(TARGET MineSweeperString PROPERTY CXX_STANDARD 20)
 

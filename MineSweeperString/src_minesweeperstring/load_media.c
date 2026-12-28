@@ -33,7 +33,7 @@ bool load_media_sheet(SDL_Renderer* renderer, SDL_Texture** image, const char* f
 		return false;
 	}
 
-	*src_rects = calloc(1, sizeof(SDL_FRect) * rows * columns);
+	*src_rects = calloc((size_t)(rows * columns), sizeof(SDL_FRect));
 	if (*src_rects == NULL) {
 		fprintf(stderr, "Error in Calloc of source rectangles.\n");
 		return false;

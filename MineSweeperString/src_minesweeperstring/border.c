@@ -1,5 +1,5 @@
 #include "border.h"
-
+#include "load_media.h"
 
 bool border_new(struct Border** border, SDL_Renderer* renderer, unsigned rows, unsigned columns) {
 	*border = calloc(1, sizeof(struct Border));
@@ -45,7 +45,7 @@ void border_free(struct Border** border){
 		b = NULL;
 		*border = NULL;
 
-		printf("Free Border.\n");
+		printf("Border clean.\n");
 	}
 }
 
@@ -60,7 +60,7 @@ void border_draw(const struct Border* b) {
 		&b->src_rects[0], 
 		&dest_rect);
 
-	dest_rect.x = (float)b->piece_width * (b->columns + 1) - b->left_offset;
+	dest_rect.x = b->piece_width * (float)(b->columns + 1) - b->left_offset;
 	dest_rect.y = 0;
 	SDL_RenderTexture(
 		b->renderer,
@@ -69,15 +69,15 @@ void border_draw(const struct Border* b) {
 		&dest_rect);
 	
 	dest_rect.x = -b->left_offset;
-	dest_rect.y = dest_rect.y = (float)b->piece_width * b->rows + b->piece_height;
+	dest_rect.y = dest_rect.y = b->piece_width * (float)b->rows + b->piece_height;
 	SDL_RenderTexture(
 		b->renderer,
 		b->image,
 		&b->src_rects[5],
 		&dest_rect);
 
-	dest_rect.x = (float)b->piece_width * (b->columns + 1) - b->left_offset;
-	dest_rect.y = dest_rect.y = (float)b->piece_width * b->rows + b->piece_height;
+	dest_rect.x = b->piece_width * (float)(b->columns + 1) - b->left_offset;
+	dest_rect.y = b->piece_width * (float)b->rows + b->piece_height;
 	SDL_RenderTexture(
 		b->renderer,
 		b->image,
@@ -85,8 +85,8 @@ void border_draw(const struct Border* b) {
 		&dest_rect);
 
 
-	for (int column = 0; column < b->columns; ++column) {
-		dest_rect.x = (float)b->piece_width * (column + 1) - b->left_offset;
+	for (unsigned column = 0; column < b->columns; ++column) {
+		dest_rect.x = b->piece_width * (float)(column + 1) - b->left_offset;
 		dest_rect.y = 0;
 		SDL_RenderTexture(
 			b->renderer,
@@ -94,7 +94,7 @@ void border_draw(const struct Border* b) {
 			&b->src_rects[1],
 			&dest_rect);
 	
-		dest_rect.y = (float)b->piece_width * b->rows + b->piece_height;
+		dest_rect.y = b->piece_width * (float)b->rows + b->piece_height;
 		SDL_RenderTexture(
 			b->renderer,
 			b->image,
@@ -102,16 +102,16 @@ void border_draw(const struct Border* b) {
 			&dest_rect);
 	}
 
-	for (int row = 0; row < b->rows; ++row) {
+	for (unsigned row = 0; row < b->rows; ++row) {
 		dest_rect.x = -b->left_offset;
-		dest_rect.y = (float)b->piece_width * row + b->piece_height;
+		dest_rect.y = b->piece_width * (float)row + b->piece_height;
 		SDL_RenderTexture(
 			b->renderer,
 			b->image,
 			&b->src_rects[3],
 			&dest_rect);
 
-		dest_rect.x = (float)b->piece_width * (b->columns + 1) - b->left_offset;
+		dest_rect.x = b->piece_width * (float)(b->columns + 1) - b->left_offset;
 		SDL_RenderTexture(
 			b->renderer,
 			b->image,

@@ -7,14 +7,14 @@
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/out/build/${presetName}",
             "installDir": "${sourceDir}/out/install/${presetName}",
-          "cacheVariables": {
+            "cacheVariables": {
             "CMAKE_C_COMPILER": "cl.exe",
             "CMAKE_CXX_COMPILER": "cl.exe",
             "CMAKE_TOOLCHAIN_FILE": "C:/vcpkg/scripts/buildsystems/vcpkg.cmake",
 
-            "VCPKG_TARGET_TRIPLET": "x64-windows",
+            "VCPKG_TARGET_TRIPLET": "x64-windows"
 
-            "unofficial-pdcurses_DIR": "C:/vcpkg/installed/x64-windows/share/unofficial-pdcurses"
+            
           },
             "condition": {
                 "type": "equals",

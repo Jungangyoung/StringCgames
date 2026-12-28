@@ -27,6 +27,16 @@ rule C_COMPILER__MineSweeperString_unscanned_Debug
 
 
 #############################################
+# Rule for compiling RC files.
+
+rule RC_COMPILER__MineSweeperString_unscanned_Debug
+  depfile = $DEP_FILE
+  deps = gcc
+  command = C:/PROGRA~1/MIB055~1/18/COMMUN~1/Common7/IDE/COMMON~1/MICROS~1/CMake/CMake/bin/cmcldeps.exe RC $in $DEP_FILE $out "Hinweis: Einlesen der Datei: " "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe" ${LAUNCHER}${CODE_CHECK}C:\PROGRA~2\WI3CF2~1\10\bin\100261~1.0\x64\rc.exe $DEFINES $INCLUDES $FLAGS /fo $out $in
+  description = Building RC object $out
+
+
+#############################################
 # Rule for linking C executable.
 
 rule C_EXECUTABLE_LINKER__MineSweeperString_Debug

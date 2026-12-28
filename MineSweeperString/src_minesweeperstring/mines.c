@@ -1,0 +1,66 @@
+#include "mines.h"
+#include "load_media.h"
+
+bool mines_new(struct Mines** mines, SDL_Renderer* renderer) {
+	*mines = calloc(1, sizeof(struct Mines));
+	if (!*mines) {
+		fprintf(stderr, "Error in calloc of new Clock.\n");
+		return false;
+	}
+	struct Mines* m = *mines;
+
+	m->renderer = renderer;
+
+	m->back_dest_rect.x = DIGIT_BACK_LEFT * 2;
+	m->back_dest_rect.y = DIGIT_BACK_TOP * 2;
+	m->back_dest_rect.w = DIGIT_BACK_WIDTH * 2;
+	m->back_dest_rect.h = DIGIT_BACK_HEIGHT * 2;
+	m->digit_width = DIGIT_WIDTH * 2;
+	m->digit_height = DIGIT_HEIGHT * 2;
+
+	if (!load_media_sheet(m->renderer, &m->back_image, "C:/Users/sorou/source/repos/MineSweeperString/images/digitback.png", DIGIT_BACK_WIDTH, DIGIT_BACK_HEIGHT, &m->back_src_rects)) {
+		
+		return false;
+	}
+
+	if (!load_media_sheet(m->renderer, &m->digit_image, "C:/Users/sorou/source/repos/MineSweeperString/images/digits.png", DIGIT_WIDTH, DIGIT_HEIGHT, &m->digit_src_rects)) {
+
+		return false;
+	}
+
+	return true;
+}
+void mines_free(struct Mines** mines) {
+	if (*mines) {
+		struct Mines* m = *mines;
+
+		if (m->digit_src_rects) {
+			free(m->digit_src_rects);
+			m->digit_src_rects = NULL;
+		}
+		if (m->digit_image) {
+			SDL_DestroyTexture(m->digit_image);
+			m->digit_image = NULL;
+		}
+
+		if (m->back_src_rects) {
+			free(m->back_src_rects);
+			m->digit_src_rects = NULL;
+		}
+		if (m->back_image) {
+			SDL_DestroyTexture(m->back_image);
+			m->back_image = NULL;
+		}
+
+		m->renderer = NULL;
+
+		free(m);
+		m = NULL;
+		*mines = NULL;
+
+		printf("Mines clean.\n");
+	}
+}
+void mines_draw(const struct Mines* m) {
+
+}
