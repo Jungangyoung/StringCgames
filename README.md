@@ -13,6 +13,8 @@ keep learning
 
 update digit surfaces.
 
+added faces
+
 27.12.26
 
 Added border display
