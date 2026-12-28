@@ -4,12 +4,16 @@
 #include "main.h"
 #include "border.h"
 #include "board.h"
+#include "mines.h"
+#include "clock.h"
 
 struct Game {// We need pointer to SDL window, pointer to SDL renderer.
 	SDL_Window* window;
 	SDL_Renderer* renderer;
 	struct Border* border;
 	struct Board* board;
+	struct Mines* mines;
+	struct Clock* clock;
 	unsigned rows;
 	unsigned columns;
 	SDL_Event event;
