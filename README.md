@@ -11,6 +11,8 @@ Arrow keys and WASD to move the butterfly!
 
 keep learning
 
+update digit surfaces.
+
 27.12.26
 
 Added border display
