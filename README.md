@@ -7,6 +7,12 @@ Arrow keys and WASD to move the butterfly!
 
 'q' to the exit game dialogue.
 
+29.12.26
+
+learned more algorithms...
+
+revise and know it, the logic!
+
 28.12.26
 
 keep learning
