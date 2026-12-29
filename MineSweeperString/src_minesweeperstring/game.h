@@ -20,6 +20,7 @@ struct Game {// We need pointer to SDL window, pointer to SDL renderer.
 	unsigned columns;
 	SDL_Event event;
 	bool is_running;
+	int mine_count;
 };
 
 bool game_new(struct Game** game);

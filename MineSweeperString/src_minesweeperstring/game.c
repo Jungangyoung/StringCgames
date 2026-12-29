@@ -16,16 +16,19 @@ bool game_new(struct Game** game) {
 	g->is_running = true;
 	g->rows = 9;
 	g->columns = 9;
+	g->mine_count = 12;
 
 	if (!game_init_sdl(g)) {
 		return false;
 	}
 
+	srand((unsigned)time(NULL));
+
 	if (!border_new(&g->border, g->renderer, g->rows, g->columns)) {
 		return false;
 	}
 
-	if (!board_new(&g->board, g->renderer, g->rows, g->columns)) {
+	if (!board_new(&g->board, g->renderer, g->rows, g->columns, g->mine_count)) {
 		return false;
 	}
 

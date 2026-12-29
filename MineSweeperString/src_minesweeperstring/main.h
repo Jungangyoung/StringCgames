@@ -6,6 +6,7 @@
 #include<stdio.h>
 #include<stdbool.h>
 #include<stdlib.h>
+#include<time.h>
 
 #define SDL_FLAGS SDL_INIT_VIDEO
 
