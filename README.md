@@ -13,6 +13,8 @@ learned more algorithms...
 
 revise and know it, the logic!
 
+improve the interaction logic and the system logic
+
 28.12.26
 
 keep learning
