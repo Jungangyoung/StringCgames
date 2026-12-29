@@ -18,8 +18,10 @@ bool board_new(struct Board** board, SDL_Renderer* renderer, unsigned rows, unsi
 	b->mine_count = mine_count;
 
 	b->piece_size = PIECE_SIZE * 2;
-	b->top_offset = BORDER_HEIGHT * 2;
-	b->left_offset = (PIECE_SIZE -BORDER_LEFT) * 2;
+	b->rect.x = (PIECE_SIZE -BORDER_LEFT) * 2;
+	b->rect.y = BORDER_HEIGHT * 2;
+	b->rect.w = (float)b->columns * b->piece_size;
+	b->rect.h = (float)b->rows * b->piece_size;
 
 	if (!load_media_sheet(b->renderer, &b->image, "C:/Users/sorou/source/repos/MineSweeperString/images/board.png", PIECE_SIZE, PIECE_SIZE, &b->src_rects)) {
 		fprintf(stderr, "Error in loading media sheet.\n");
@@ -164,13 +166,71 @@ bool board_reset(struct Board* b, int mine_count) {
 	return true;
 }
 
+void board_mouse_down(struct Board *b, float x, float y, Uint8 button) {
+	if (button == SDL_BUTTON_LEFT) {
+		b->left_pressed = false;
+	} else if (button == SDL_BUTTON_RIGHT) {
+		b->right_pressed = false;
+	}
+	//Is it in the board.
+	if (x >= b->rect.x && x < b->rect.x + b->rect.w) {
+		if (y >= b->rect.y && y < b->rect.y + b->rect.h) {
+			int row = (int)((y - b->rect.y) / b->piece_size);
+			int column = (int)((x - b->rect.x) / b->piece_size);
+			if (button == SDL_BUTTON_RIGHT) {
+				if (b->front_array[row][column] > 8 && b->front_array[row][column] < 12) {
+					b->right_pressed = true;
+				}
+			}
+		}
+	}
+}
+
+bool board_mouse_up(struct Board* b, float x, float y, Uint8 button) {
+	if (button == SDL_BUTTON_LEFT) {
+		if (!b->left_pressed) {
+			return true;
+		} else {
+			b->left_pressed = false;
+		}
+	} else if (button == SDL_BUTTON_RIGHT) {
+		if (!b->right_pressed) {// do nothing
+			return true;
+		} else {
+			b->right_pressed = false;
+		}
+	}
+
+	if (x < b->rect.x || x >= b->rect.x + b->rect.w) {//reverse
+		return true;
+	}
+	if (y < b->rect.y || y >= b->rect.y + b->rect.h) {
+		return true;
+	}
+
+	int row = (int)((y - b->rect.y) / b->piece_size);
+	int column = (int)((x - b->rect.x) / b->piece_size);
+
+	if (button == SDL_BUTTON_RIGHT) {
+		if (b->front_array[row][column] == 11) {
+			b->front_array[row][column] = 9;
+		}
+		else if (b->front_array[row][column] > 8 &&
+				b->front_array[row][column] < 12) {
+			++b->front_array[row][column];
+		}
+	}
+
+	return true;
+}
+
 void board_draw(const struct Board* b) {
 	SDL_FRect dest_rect = { 0, 0, b->piece_size, b->piece_size };
 	for (unsigned row = 0; row < b->rows; ++row) {
-		dest_rect.y = (float)row * b->piece_size + b->top_offset;
+		dest_rect.y = (float)row * b->piece_size + b->rect.y;
 		for (unsigned column = 0; column < b->columns; ++column) {
-			dest_rect.x = (float)column * b->piece_size + b->left_offset;
-			unsigned index = b->back_array[row][column];
+			dest_rect.x = (float)column * b->piece_size + b->rect.x;
+			unsigned index = b->front_array[row][column];
 			SDL_RenderTexture(b->renderer, b->image, &b->src_rects[index], &dest_rect);
 		} 
 	}

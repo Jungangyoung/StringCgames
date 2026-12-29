@@ -25,6 +25,6 @@ struct Game {// We need pointer to SDL window, pointer to SDL renderer.
 
 bool game_new(struct Game** game);
 void game_free(struct Game** game);
-void game_run(struct Game* g);
+bool game_run(struct Game* g);
 
 #endif 
