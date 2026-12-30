@@ -3,6 +3,9 @@
 
 void board_free_arrays(struct Board* b);
 bool board_calloc_arrays(struct Board* b);
+bool board_uncover(struct Board* b);
+bool board_push_check(struct Board* b, int row, int column);
+struct Node board_pop_check(struct Board* b);
 
 bool board_new(struct Board** board, SDL_Renderer* renderer, unsigned rows, unsigned columns, int mine_count) {
 	*board = calloc(1, sizeof(struct Board));
@@ -16,7 +19,7 @@ bool board_new(struct Board** board, SDL_Renderer* renderer, unsigned rows, unsi
 	b->rows = rows;
 	b->columns = columns;
 	b->mine_count = mine_count;
-
+	b->mine_exposed = false;
 	b->piece_size = PIECE_SIZE * 2;
 	b->rect.x = (PIECE_SIZE -BORDER_LEFT) * 2;
 	b->rect.y = BORDER_HEIGHT * 2;
@@ -166,6 +169,65 @@ bool board_reset(struct Board* b, int mine_count) {
 	return true;
 }
 
+bool board_is_pressed(const struct Board* b) {
+	return b->left_pressed || b->right_pressed;
+}
+
+bool board_uncover(struct Board* b) {
+	while (b->check_head) {
+		struct Node pos = board_pop_check(b);
+
+		for (int r = pos.row - 1; r < pos.row + 2; ++r) {
+			if (r < 0 || r >= (int)b->rows) {
+				continue;
+			}
+			for (int c = pos.column - 1; c < pos.column + 2; ++c) {
+				if (c < 0 || c >= (int)b->columns) {
+					continue;
+				}
+				if (b->front_array[r][c] == 9) {
+					b->front_array[r][c] = b->back_array[r][c];
+					if (b->front_array[r][c] == 0) {
+						if (!board_push_check(b, r, c)) {
+							return false;
+						}
+					}
+				}
+			}	
+		}
+	}
+	return true;
+}
+
+bool board_push_check(struct Board* b, int row, int column) {
+	struct Node* node = calloc(1, sizeof(struct Node));
+	if (!node) {
+		fprintf(stderr, "Error in Calloc of Check Node.\n");
+		return false;
+	}
+
+	node->row = row;
+	node->column = column;
+
+	node->next = b->check_head;
+	b->check_head = node;
+
+	return true;
+}
+
+struct Node board_pop_check(struct Board* b) {
+	struct Node pos = { 0 };
+	if (b->check_head) {
+		pos.row = b->check_head->row;
+		pos.column = b->check_head->column;
+
+		struct Node* node = b->check_head;
+		b->check_head = b->check_head->next;
+		free(node);
+	}
+	return pos;
+}
+
 void board_mouse_down(struct Board *b, float x, float y, Uint8 button) {
 	if (button == SDL_BUTTON_LEFT) {
 		b->left_pressed = false;
@@ -177,7 +239,11 @@ void board_mouse_down(struct Board *b, float x, float y, Uint8 button) {
 		if (y >= b->rect.y && y < b->rect.y + b->rect.h) {
 			int row = (int)((y - b->rect.y) / b->piece_size);
 			int column = (int)((x - b->rect.x) / b->piece_size);
-			if (button == SDL_BUTTON_RIGHT) {
+		if (button == SDL_BUTTON_LEFT) {
+			if (b->front_array[row][column] == 9) {
+				b->left_pressed = true;
+			}
+		} else if (button == SDL_BUTTON_RIGHT) {
 				if (b->front_array[row][column] > 8 && b->front_array[row][column] < 12) {
 					b->right_pressed = true;
 				}
@@ -211,6 +277,24 @@ bool board_mouse_up(struct Board* b, float x, float y, Uint8 button) {
 	int row = (int)((y - b->rect.y) / b->piece_size);
 	int column = (int)((x - b->rect.x) / b->piece_size);
 
+	if (button == SDL_BUTTON_LEFT) {
+		if (b->front_array[row][column] == 9) {
+			if (b->back_array[row][column] == 13) {
+				b->front_array[row][column] = 14;
+				b->mine_exposed = true;
+			} else {
+				b->front_array[row][column] = b->back_array[row][column];
+				if (b->back_array[row][column] == 0) {
+					if (!board_push_check(b, row, column)) {
+						return false;
+					}
+					if (!board_uncover(b)) {
+						return false;
+					}
+				}
+			}
+		}
+	}
 	if (button == SDL_BUTTON_RIGHT) {
 		if (b->front_array[row][column] == 11) {
 			b->front_array[row][column] = 9;

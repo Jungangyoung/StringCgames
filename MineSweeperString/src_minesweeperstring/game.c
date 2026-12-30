@@ -1,7 +1,13 @@
 #include "game.h"
+#include "board.h"
+#include "face.h"
 #include "init_sdl.h"
 #include "SDL3/SDL_events.h"
 
+bool game_lose(struct Game* g);
+bool game_reset(struct Game* g);
+void game_mouse_down(struct Game* g, float x, float y, Uint8 button);
+bool game_mouse_up(struct Game* g, float x, float y, Uint8 button);
 bool game_events(struct Game* g);
 void game_draw(const struct Game* g);
 
@@ -83,6 +89,62 @@ void game_free(struct Game** game) {
 	}
 }
 
+bool game_lose(struct Game* g) {
+	if (g->board->mine_exposed) {
+		face_lose(g->face);
+		return true;
+	}
+	return false;
+}
+
+bool game_reset(struct Game* g) {
+	g->board->mine_exposed = false;
+	if (!board_reset(g->board, g->mine_count)) {
+		return false;
+	}	
+	return true;
+}
+
+void game_mouse_down(struct Game *g, float x, float y, Uint8 button) {
+	//face
+	if (button == SDL_BUTTON_LEFT) {
+		face_mouse_click(g->face, x, y, true);
+	}
+	//board
+	board_mouse_down(g->board, x, y, button);
+	//question_face
+	
+	if (board_is_pressed(g->board)) {
+		if (!game_lose(g)) {
+			face_question(g->face);
+		}
+	}
+	
+}
+
+bool game_mouse_up(struct Game* g, float x, float y, Uint8 button) {
+	
+	//face
+	if (button == SDL_BUTTON_LEFT) {
+		if (face_mouse_click(g->face, x, y, false)) {
+			if (!game_reset(g)) {
+				return false;
+			}
+		}
+	}
+		
+	//board
+	if (!board_mouse_up(g->board, x, y, button)) {
+		return false;
+	}
+	//face_lose?
+	if (!game_lose(g)) {
+		//face reset
+		face_default(g->face);
+	}
+	return true;
+}
+
 bool game_events(struct Game* g) {
 	while (SDL_PollEvent(&g->event)) {
 		switch (g->event.type) {// is the window requested to be closed.
@@ -90,11 +152,11 @@ bool game_events(struct Game* g) {
 			g->is_running = false;
 			break;
 		case SDL_EVENT_MOUSE_BUTTON_DOWN:
-			board_mouse_down(g->board, g->event.button.x, g->event.button.y, 
+			game_mouse_down(g, g->event.button.x, g->event.button.y, 
 							g->event.button.button);
 			break;
 		case SDL_EVENT_MOUSE_BUTTON_UP:
-			if (!board_mouse_up(g->board, g->event.button.x, g->event.button.y,
+			if (!game_mouse_up(g, g->event.button.x, g->event.button.y,
 				g->event.button.button)) {
 				return false;
 			}
