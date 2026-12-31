@@ -17,6 +17,8 @@ click count as dynamic clock.
 
 By the way i just discovered a simpler linked "list" implemented in java.
 
+btw the jpanel or awt is abstracted oh!
+
 30.12.26
 
 Full game minesweeper is done! still working on Win effects.
