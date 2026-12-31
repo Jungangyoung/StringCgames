@@ -11,7 +11,7 @@ Arrow keys and WASD to move the butterfly!
 
 Bugfixed and updated the afeter-game-lose drawing on board.
 
-(TODO: Solve the bool game_lose(), bool mine_exposed, the trigger problem?)
+(TODO: Solve the bool game_lose(), bool mine_exposed, the trigger problem?) -- get solved!
 
 30.12.26
 
