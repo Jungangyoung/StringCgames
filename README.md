@@ -15,6 +15,8 @@ Bugfixed and updated the afeter-game-lose drawing on board.
 
 click count as dynamic clock.
 
+By the way i just discovered a simpler linked "list" implemented in java.
+
 30.12.26
 
 Full game minesweeper is done! still working on Win effects.
