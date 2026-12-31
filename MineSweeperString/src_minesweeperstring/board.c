@@ -19,12 +19,14 @@ bool board_new(struct Board** board, SDL_Renderer* renderer, unsigned rows, unsi
 	b->rows = rows;
 	b->columns = columns;
 	b->mine_count = mine_count;
+	b->board_click_count = 0;
 	b->mine_exposed = false;
 	b->piece_size = PIECE_SIZE * 2;
 	b->rect.x = (PIECE_SIZE -BORDER_LEFT) * 2;
 	b->rect.y = BORDER_HEIGHT * 2;
 	b->rect.w = (float)b->columns * b->piece_size;
 	b->rect.h = (float)b->rows * b->piece_size;
+	
 
 	if (!load_media_sheet(b->renderer, &b->image, "C:/Users/sorou/source/repos/MineSweeperString/images/board.png", PIECE_SIZE, PIECE_SIZE, &b->src_rects)) {
 		fprintf(stderr, "Error in loading media sheet.\n");
@@ -169,7 +171,10 @@ bool board_reset(struct Board* b, int mine_count) {
 	return true;
 }
 
-bool board_is_pressed(const struct Board* b) {
+bool board_is_pressed(struct Board* b) {
+	if (b->board_click_count <= 999) {
+		b->board_click_count += 1;
+	}
 	return b->left_pressed || b->right_pressed;
 }
 

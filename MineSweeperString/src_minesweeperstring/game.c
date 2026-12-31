@@ -99,6 +99,7 @@ bool game_lose(struct Game* g) {
 
 bool game_reset(struct Game* g) {
 	g->board->mine_exposed = false;
+	g->board->board_click_count = 0;
 	if (!board_reset(g->board, g->mine_count)) {
 		return false;
 	}	
@@ -192,7 +193,7 @@ void game_draw(const struct Game* g) {
 
 	mines_draw(g->mines);
 
-	clock_draw(g->clock);
+	clock_draw(g->clock, g->board);
 
 	face_draw(g->face);
 

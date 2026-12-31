@@ -1,5 +1,6 @@
 #include "clock.h"
 #include "load_media.h"
+#include "board.h"
 
 bool clock_new(struct Clock** clock, SDL_Renderer* renderer, unsigned columns) {
 	*clock = calloc(1, sizeof(struct Clock));
@@ -62,11 +63,12 @@ void clock_free(struct Clock** clock) {
 		printf("Clock clean.\n");
 	}
 }
-void clock_draw(const struct Clock* c) {
+void clock_draw(const struct Clock* c, struct Board* b) {
 	SDL_RenderTexture(c->renderer, c->back_image, &c->back_src_rects[0], &c->back_dest_rect);
 	SDL_FRect digit_rect = { 0, c->back_dest_rect.y + 2, c->digit_width, c->digit_height };
 	for (int i = 0; i < 3; ++i) {
-		digit_rect.x = c->back_dest_rect.x + 2 + digit_rect.w * (float)i;
-		SDL_RenderTexture(c->renderer, c->digit_image, &c->digit_src_rects[0], &digit_rect);
+		digit_rect.x = c->back_dest_rect.x + 2 + digit_rect.w * (float)i;	
+		int digit = (b->board_click_count / (i == 0 ? 100 : i == 1 ? 10 : 1)) % 10; // ternary operator
+		SDL_RenderTexture(c->renderer, c->digit_image, &c->digit_src_rects[digit], &digit_rect);		
 	}
 }

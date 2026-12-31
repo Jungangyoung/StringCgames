@@ -17,6 +17,6 @@ struct Clock {
 
 bool clock_new(struct Clock** clock, SDL_Renderer* renderer, unsigned columns);
 void clock_free(struct Clock** clock);
-void clock_draw(const struct Clock* c);
+void clock_draw(const struct Clock* c, struct Board* b);
 
 #endif // !CLOCK_H

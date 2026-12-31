@@ -18,6 +18,7 @@ struct Board {
 	bool right_pressed;
 	struct Node* check_head;
 	bool mine_exposed;
+	int board_click_count;
 };
 
 struct Node {
@@ -31,7 +32,7 @@ struct Node {
 bool board_new(struct Board** board, SDL_Renderer* renderer, unsigned rows, unsigned columns, int mine_count);
 void board_free(struct Board** board);
 bool board_reset(struct Board* b, int mine_count);
-bool board_is_pressed(const struct Board* b);
+bool board_is_pressed(struct Board* b);
 void board_mouse_down(struct Board* b, float x, float y, Uint8 button);
 bool board_mouse_up(struct Board* b, float x, float y, Uint8 button);
 void board_draw(const struct Board* b);
