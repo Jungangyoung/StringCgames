@@ -7,6 +7,10 @@ Arrow keys and WASD to move the butterfly!
 
 'q' to the exit game dialogue.
 
+31.12.26
+
+Bugfixed and updated the afeter-game-lose drawing on board.
+
 30.12.26
 
 Full game minesweeper is done! still working on Win effects.
