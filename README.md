@@ -13,7 +13,7 @@ Bugfixed and updated the afeter-game-lose drawing on board.
 
 (TODO: Solve the bool game_lose(), bool mine_exposed, the trigger problem?) -- get solved!
 
-click count as dynamic clock.
+click count as dynamic clock. added mine count display.
 
 By the way i just discovered a simpler linked "list" implemented in java.
 
