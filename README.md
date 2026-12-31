@@ -11,6 +11,8 @@ Arrow keys and WASD to move the butterfly!
 
 Bugfixed and updated the afeter-game-lose drawing on board.
 
+(TODO: Solve the bool game_lose(), bool mine_exposed, the trigger problem?)
+
 30.12.26
 
 Full game minesweeper is done! still working on Win effects.
