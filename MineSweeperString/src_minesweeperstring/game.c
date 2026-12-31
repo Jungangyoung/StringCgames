@@ -191,7 +191,7 @@ void game_draw(const struct Game* g) {
 
 	board_draw(g->board);
 
-	mines_draw(g->mines);
+	mines_draw(g->mines, g->board);
 
 	clock_draw(g->clock, g->board);
 

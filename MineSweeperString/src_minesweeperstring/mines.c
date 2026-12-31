@@ -1,5 +1,6 @@
 #include "mines.h"
 #include "load_media.h"
+#include "board.h"
 
 bool mines_new(struct Mines** mines, SDL_Renderer* renderer) {
 	*mines = calloc(1, sizeof(struct Mines));
@@ -61,11 +62,12 @@ void mines_free(struct Mines** mines) {
 		printf("Mines clean.\n");
 	}
 }
-void mines_draw(const struct Mines* m) {
+void mines_draw(const struct Mines* m, struct Board* b) {
 	SDL_RenderTexture(m->renderer, m->back_image, &m->back_src_rects[0], &m->back_dest_rect);
 	SDL_FRect digit_rect = { 0, m->back_dest_rect.y + 2, m->digit_width, m->digit_height };
 	for (int i = 0; i < 3; ++i) {
 		digit_rect.x = m->back_dest_rect.x + 2 + digit_rect.w * (float)i;
-		SDL_RenderTexture(m->renderer, m->digit_image, &m->digit_src_rects[i], &digit_rect);
+		int digit = (b->mine_count / (i == 0 ? 100 : i == 1 ? 10 : 1)) % 10; // ternary operator
+		SDL_RenderTexture(m->renderer, m->digit_image, &m->digit_src_rects[digit], &digit_rect);
 	}
 }

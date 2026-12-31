@@ -124,7 +124,6 @@ bool board_calloc_arrays(struct Board* b) {
 }
 
 bool board_reset(struct Board* b, int mine_count) {
-	b->mine_count = mine_count;
 
 	board_free_arrays(b);
 

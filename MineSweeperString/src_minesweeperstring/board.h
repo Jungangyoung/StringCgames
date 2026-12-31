@@ -13,12 +13,13 @@ struct Board {
 	unsigned columns;
 	float piece_size;
 	int mine_count;
+	int board_click_count;
 	SDL_FRect rect;
 	bool left_pressed;
 	bool right_pressed;
-	struct Node* check_head;
 	bool mine_exposed;
-	int board_click_count;
+	struct Node* check_head;
+	
 };
 
 struct Node {

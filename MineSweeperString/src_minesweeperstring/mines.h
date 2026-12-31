@@ -16,6 +16,6 @@ struct Mines {
 
 bool mines_new(struct Mines** mines, SDL_Renderer* renderer);
 void mines_free(struct Mines** mines);
-void mines_draw(const struct Mines* m);
+void mines_draw(const struct Mines* m, struct Board* b);
 
 #endif // !MINES_H
