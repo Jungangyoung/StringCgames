@@ -111,7 +111,9 @@ void game_mouse_down(struct Game *g, float x, float y, Uint8 button) {
 		face_mouse_click(g->face, x, y, true);
 	}
 	//board
-	board_mouse_down(g->board, x, y, button);
+	if (!g->board->mine_exposed) {
+		board_mouse_down(g->board, x, y, button);
+	}
 	//question_face
 	
 	if (board_is_pressed(g->board)) {
@@ -134,9 +136,12 @@ bool game_mouse_up(struct Game* g, float x, float y, Uint8 button) {
 	}
 		
 	//board
-	if (!board_mouse_up(g->board, x, y, button)) {
-		return false;
+	if (!g->board->mine_exposed) {
+		if (!board_mouse_up(g->board, x, y, button)) {
+			return false;
+		}
 	}
+
 	//face_lose?
 	if (!game_lose(g)) {
 		//face reset

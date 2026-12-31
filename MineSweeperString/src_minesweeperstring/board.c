@@ -315,7 +315,15 @@ void board_draw(const struct Board* b) {
 		for (unsigned column = 0; column < b->columns; ++column) {
 			dest_rect.x = (float)column * b->piece_size + b->rect.x;
 			unsigned index = b->front_array[row][column];
-			SDL_RenderTexture(b->renderer, b->image, &b->src_rects[index], &dest_rect);
+			if (!b->mine_exposed) {
+				SDL_RenderTexture(b->renderer, b->image, &b->src_rects[index], &dest_rect);
+			} else { //the drawing after a mine is exposed.
+				if (b->back_array[row][column] == 13 && index != 14) {
+					SDL_RenderTexture(b->renderer, b->image, &b->src_rects[b->back_array[row][column]], &dest_rect);
+				} else {
+					SDL_RenderTexture(b->renderer, b->image, &b->src_rects[index], &dest_rect);
+				}
+			}
 		} 
 	}
 }
